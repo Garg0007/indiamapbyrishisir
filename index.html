@@ -434,7 +434,7 @@
   }
 
   .tray-card {
-    min-width: 86px;
+    min-width: 92px;
     height: 96px;
     background: linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
     border: 1.6px solid rgba(56, 189, 248, 0.65);
@@ -1966,25 +1966,39 @@ function processGeoJSON(geojson, sourceLabel) {
   const [, iy2] = projectFn(82.5, minLat - 0.5);
   GEO_LINES = { tropicY: ty, tropicX1: tx1, tropicX2: tx2, istX: ix, istY1: iy1, istY2: iy2 };
 
+  function mergeBboxes(b1, b2) {
+    const minX = Math.min(b1.x, b2.x);
+    const minY = Math.min(b1.y, b2.y);
+    const maxX = Math.max(b1.x + b1.w, b2.x + b2.w);
+    const maxY = Math.max(b1.y + b1.h, b2.y + b2.h);
+    return { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  }
+
   function buildPathAndMetrics(geometry) {
     const polys = geometry.type === 'Polygon' ? [geometry.coordinates] : geometry.coordinates;
     let dParts = [];
     let bestArea = -1, bestCx = 0, bestCy = 0;
+    let bestRingBbox = null;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
 
     polys.forEach(poly => {
       poly.forEach((ring, rIdx) => {
         if (ring.length < 3) return;
         let pts = [], lastX = -9999, lastY = -9999;
+        let rMinX = Infinity, rMaxX = -Infinity, rMinY = Infinity, rMaxY = -Infinity;
         for (let i = 0; i < ring.length; i++) {
           const [px, py] = projectFn(ring[i][0], ring[i][1]);
-          if (i === 0 || i === ring.length - 1 || Math.hypot(px - lastX, py - lastY) >= 0.65) {
+          if (i === 0 || i === ring.length - 1 || Math.hypot(px - lastX, py - lastY) >= 0.45) {
             pts.push([px, py]);
             lastX = px; lastY = py;
             if (px < minX) minX = px;
             if (px > maxX) maxX = px;
             if (py < minY) minY = py;
             if (py > maxY) maxY = py;
+            if (px < rMinX) rMinX = px;
+            if (px > rMaxX) rMaxX = px;
+            if (py < rMinY) rMinY = py;
+            if (py > rMaxY) rMaxY = py;
           }
         }
         if (pts.length < 3) return;
@@ -2002,23 +2016,29 @@ function processGeoJSON(geojson, sourceLabel) {
             area += cross; cx += (x0 + x1) * cross; cy += (y0 + y1) * cross;
           }
           const absArea = Math.abs(area) * 0.5;
-          if (absArea > bestArea && absArea > 0.1) {
+          if (absArea > bestArea && absArea > 0.01) {
             bestArea = absArea;
             bestCx = cx / (3 * area);
             bestCy = cy / (3 * area);
+            bestRingBbox = { x: rMinX, y: rMinY, w: rMaxX - rMinX, h: rMaxY - rMinY };
           }
         }
       });
     });
 
+    const fullBbox = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
     if (bestArea <= 0) {
       bestCx = (minX + maxX) / 2;
       bestCy = (minY + maxY) / 2;
+      bestRingBbox = fullBbox;
     }
     return {
       d: dParts.join(' '),
-      cx: bestCx, cy: bestCy,
-      bbox: { x: minX, y: minY, w: maxX - minX, h: maxY - minY }
+      cx: bestCx,
+      cy: bestCy,
+      bestArea: Math.max(0, bestArea),
+      bbox: fullBbox,
+      mainBbox: bestRingBbox || fullBbox
     };
   }
 
@@ -2034,9 +2054,26 @@ function processGeoJSON(geojson, sourceLabel) {
 
     if (key && STATE_META[key]) {
       if (parsedMap.has(key)) {
-        parsedMap.get(key).d += ' ' + geom.d;
+        const prev = parsedMap.get(key);
+        prev.d += ' ' + geom.d;
+        prev.bbox = mergeBboxes(prev.bbox, geom.bbox);
+        if (geom.bestArea > prev.bestArea) {
+          prev.bestArea = geom.bestArea;
+          prev.cx = geom.cx;
+          prev.cy = geom.cy;
+          prev.mainBbox = geom.mainBbox;
+        }
       } else {
-        parsedMap.set(key, { id: key, ...STATE_META[key], d: geom.d, cx: geom.cx, cy: geom.cy, bbox: geom.bbox });
+        parsedMap.set(key, {
+          id: key,
+          ...STATE_META[key],
+          d: geom.d,
+          cx: geom.cx,
+          cy: geom.cy,
+          bestArea: geom.bestArea,
+          bbox: geom.bbox,
+          mainBbox: geom.mainBbox
+        });
       }
     } else {
       EXTRA_BG_PATHS.push(geom.d);
@@ -2048,10 +2085,11 @@ function processGeoJSON(geojson, sourceLabel) {
     const [dx, dy] = projectFn(77.2090, 28.6139);
     const r = 6.5;
     const dlPath = `M${(dx-r).toFixed(1)},${dy.toFixed(1)} a${r},${r} 0 1,0 ${(r*2).toFixed(1)},0 a${r},${r} 0 1,0 -${(r*2).toFixed(1)},0 Z`;
+    const dlBox = { x: dx - r, y: dy - r, w: r * 2, h: r * 2 };
     parsedMap.set('DL', {
       id: 'DL', ...STATE_META.DL,
-      d: dlPath, cx: dx, cy: dy,
-      bbox: { x: dx - r, y: dy - r, w: r * 2, h: r * 2 },
+      d: dlPath, cx: dx, cy: dy, bestArea: Math.PI * r * r,
+      bbox: dlBox, mainBbox: dlBox,
       isPin: true
     });
   } else {
@@ -2448,6 +2486,7 @@ function renderMap() {
     }
 
     path.setAttribute('class', cls);
+    path.dataset.stateId = st.id;
     if (inZone) {
       path.addEventListener('click', (ev) => handleMapStateTap(inZone, ev));
     }
@@ -2463,6 +2502,7 @@ function renderMap() {
       dot.setAttribute('fill', (activeMode === 'EXPLORE' || isPeekMode) ? '#ef4444' : (isDone ? '#22c55e' : '#f97316'));
       dot.setAttribute('stroke', '#fde047');
       dot.setAttribute('stroke-width', '1.4');
+      dot.dataset.stateId = st.id;
       dot.style.cursor = 'pointer';
       dot.addEventListener('click', (ev) => handleMapStateTap(inZone, ev));
       svgEl.appendChild(dot);
@@ -2730,8 +2770,8 @@ function renderBottomPanel() {
     const card = document.createElement('div');
     card.className = 'tray-card' + (selectedPieceId === st.id ? ' selected-piece' : '');
 
-    const bb = st.bbox;
-    const pad = Math.max(bb.w, bb.h) * 0.16 + 3;
+    const bb = st.mainBbox || st.bbox;
+    const pad = Math.max(bb.w, bb.h) * 0.14 + 1.5;
     const miniSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
     miniSvg.setAttribute('viewBox', `${bb.x - pad} ${bb.y - pad} ${bb.w + pad * 2} ${bb.h + pad * 2}`);
 
@@ -2739,7 +2779,8 @@ function renderBottomPanel() {
     p.setAttribute('d', st.d);
     p.setAttribute('fill', st.color);
     p.setAttribute('stroke', '#ffffff');
-    p.setAttribute('stroke-width', Math.max(1.2, Math.max(bb.w, bb.h) * 0.032));
+    p.setAttribute('stroke-width', '1.5');
+    p.setAttribute('vector-effect', 'non-scaling-stroke');
     p.setAttribute('stroke-linejoin', 'round');
     miniSvg.appendChild(p);
 
@@ -2786,14 +2827,14 @@ function speakCurrentQuiz() {
 /* ================= 11. SMART DRAG + ANDROID SCROLL-SAFE ENGINE ================= */
 function setupGhost(st, clientX, clientY) {
   ghostEl.innerHTML = '';
-  const bb = st.bbox;
+  const bb = st.mainBbox || st.bbox;
   const ctm = svgEl.getScreenCTM();
   const scale = ctm ? ctm.a : 1;
-  const pad = 6;
+  const pad = 5;
   const vbW = bb.w + pad * 2;
   const vbH = bb.h + pad * 2;
-  const pxW = Math.max(40, vbW * scale);
-  const pxH = Math.max(40, vbH * scale);
+  const pxW = Math.max(42, vbW * scale);
+  const pxH = Math.max(42, vbH * scale);
 
   const gSvg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   gSvg.setAttribute('width', pxW);
@@ -2804,7 +2845,8 @@ function setupGhost(st, clientX, clientY) {
   p.setAttribute('d', st.d);
   p.setAttribute('fill', st.color);
   p.setAttribute('stroke', '#ffffff');
-  p.setAttribute('stroke-width', '1.8');
+  p.setAttribute('stroke-width', '2');
+  p.setAttribute('vector-effect', 'non-scaling-stroke');
   p.setAttribute('stroke-linejoin', 'round');
   gSvg.appendChild(p);
 
@@ -2911,16 +2953,23 @@ function onPointerEnd(e) {
   svgPt.y = dropY;
   const t = svgPt.matrixTransform(svgEl.getScreenCTM().inverse());
 
-  const bb = st.bbox;
+  const bb = st.mainBbox || st.bbox;
   const bbCx = bb.x + bb.w / 2;
   const bbCy = bb.y + bb.h / 2;
   const dist = Math.min(Math.hypot(t.x - st.cx, t.y - st.cy), Math.hypot(t.x - bbCx, t.y - bbCy));
-  const padSnap = activeZone === 'ALL' ? 20 : 18;
+  const padSnap = activeZone === 'ALL' ? 18 : 16;
   const insideBox = (t.x >= bb.x - padSnap && t.x <= bb.x + bb.w + padSnap && t.y >= bb.y - padSnap && t.y <= bb.y + bb.h + padSnap);
-  const snapLimit = activeZone === 'ALL' ? 36 : 30;
+  const snapLimit = activeZone === 'ALL' ? 34 : 28;
+
+  // Direct hit check against the exact GeoJSON SVG polygon under the drop point
+  let directPolygonHit = false;
+  if (document.elementsFromPoint) {
+    const hits = document.elementsFromPoint(dropX, dropY);
+    directPolygonHit = hits.some(el => el && el.dataset && el.dataset.stateId === st.id);
+  }
 
   sessionAttempts++;
-  if (dist < snapLimit || insideBox) {
+  if (directPolygonHit || dist < snapLimit || insideBox) {
     const mapRect = confCanvas.getBoundingClientRect();
     completePuzzlePlacement(st, dropX - mapRect.left, dropY - mapRect.top);
   } else {
