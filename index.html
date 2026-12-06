@@ -63,7 +63,7 @@
   /* ================= TOP HEADER ================= */
   #topHeader {
     background: var(--header-grad);
-    padding: 7px 10px 6px;
+    padding: 6px 9px 6px;
     border-bottom: 1.5px solid rgba(253, 224, 71, 0.48);
     z-index: 25;
     flex-shrink: 0;
@@ -74,9 +74,9 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 6px;
+    margin-bottom: 5px;
   }
 
   .brand-left {
@@ -87,8 +87,8 @@
   }
 
   .owl-logo {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
     background: #ffffff;
     border-radius: 50%;
     padding: 2px;
@@ -111,7 +111,7 @@
   }
 
   .brand-title {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     font-weight: 800;
     color: #ffffff;
     white-space: nowrap;
@@ -120,7 +120,7 @@
   }
 
   .brand-sub {
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     color: #fef08a;
     font-weight: 700;
     cursor: pointer;
@@ -129,34 +129,47 @@
   .header-actions {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     flex-wrap: wrap;
   }
 
   .star-pill {
-    background: rgba(250, 204, 21, 0.2);
+    background: rgba(250, 204, 21, 0.22);
     border: 1.5px solid #facc15;
     color: #fef08a;
-    padding: 4px 9px;
+    padding: 3px 8px;
     border-radius: 999px;
-    font-size: 0.74rem;
+    font-size: 0.72rem;
     font-weight: 800;
     white-space: nowrap;
   }
+
+  .streak-pill {
+    background: rgba(249, 115, 22, 0.32);
+    border: 1.5px solid #fb923c;
+    color: #ffedd5;
+    padding: 3px 7px;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    font-weight: 800;
+    white-space: nowrap;
+    display: none;
+  }
+  .streak-pill.show { display: inline-flex; align-items: center; gap: 2px; }
 
   .hdr-btn {
     background: rgba(255, 255, 255, 0.16);
     border: 1px solid rgba(255, 255, 255, 0.36);
     color: #ffffff;
-    padding: 5px 9px;
-    border-radius: 10px;
-    font-size: 0.72rem;
+    padding: 4px 8px;
+    border-radius: 9px;
+    font-size: 0.7rem;
     font-weight: 800;
     cursor: pointer;
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     white-space: nowrap;
     transition: background 0.15s;
   }
@@ -166,39 +179,32 @@
   .hdr-btn.wa-btn-top { background: linear-gradient(135deg, #25D366, #16a34a); border: none; }
   .hdr-btn.muted-on { background: rgba(239, 68, 68, 0.35); border-color: #fca5a5; }
 
-  /* Mode Switcher + 6 Zone Tabs */
+  /* 4 Learning Modes + Tools + 6 Non-Clipped Zone Tabs */
   .nav-strips {
     display: flex;
     flex-direction: column;
     gap: 5px;
   }
 
-  .mode-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-    flex-wrap: wrap;
-  }
-
   .mode-tabs {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 4px;
-    flex: 1;
-    min-width: 240px;
   }
 
   .mode-btn {
-    background: rgba(15, 23, 42, 0.65);
+    background: rgba(15, 23, 42, 0.68);
     color: #cbd5e1;
     border: 1.2px solid rgba(56, 189, 248, 0.35);
-    padding: 5px 6px;
-    border-radius: 9px;
-    font-size: 0.72rem;
+    padding: 5px 4px;
+    border-radius: 8px;
+    font-size: 0.69rem;
     font-weight: 800;
     cursor: pointer;
     text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition: all 0.18s;
   }
 
@@ -209,23 +215,32 @@
     box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
   }
 
+  .tools-and-zones {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
   .mode-tools {
     display: flex;
     gap: 4px;
     align-items: center;
-    flex-wrap: wrap;
+    overflow-x: auto;
+    scrollbar-width: none;
   }
+  .mode-tools::-webkit-scrollbar { display: none; }
 
   .mini-tool {
-    background: rgba(15, 23, 42, 0.7);
+    background: rgba(15, 23, 42, 0.72);
     border: 1px solid rgba(253, 224, 71, 0.5);
     color: #fef08a;
-    padding: 5px 8px;
-    border-radius: 9px;
-    font-size: 0.7rem;
+    padding: 4px 8px;
+    border-radius: 8px;
+    font-size: 0.68rem;
     font-weight: 800;
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
   }
 
   .mini-tool.active {
@@ -235,31 +250,33 @@
   }
 
   .mini-tool.hint-tool {
-    background: rgba(249, 115, 22, 0.25);
+    background: rgba(249, 115, 22, 0.28);
     border-color: #fb923c;
     color: #fed7aa;
   }
 
-  .zones-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
+  .zones-scroll {
+    display: flex;
     gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
   }
+  .zones-scroll::-webkit-scrollbar { display: none; }
 
   .zone-btn {
-    background: rgba(15, 23, 42, 0.55);
+    flex: 1;
+    min-width: fit-content;
+    background: rgba(15, 23, 42, 0.58);
     color: #e2e8f0;
-    border: 1px solid rgba(255, 255, 255, 0.24);
-    padding: 5px 2px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 5px 8px;
     border-radius: 8px;
-    font-size: 0.68rem;
+    font-size: 0.69rem;
     font-weight: 800;
     text-align: center;
     cursor: pointer;
-    position: relative;
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .zone-btn.active {
@@ -270,20 +287,18 @@
   }
 
   .zone-btn.done-zone::after {
-    content: "✓";
-    margin-left: 2px;
+    content: " ✓";
     color: #4ade80;
     font-weight: 900;
   }
   .zone-btn.active.done-zone::after { color: #14532d; }
 
-  /* ================= STATUS / QUESTION BANNER ================= */
+  /* ================= STATUS BANNER & LIVE PROGRESS BAR ================= */
   #voiceBanner {
     background: rgba(11, 19, 43, 0.96);
-    border-bottom: 1.5px solid var(--sky);
     color: var(--gold);
-    padding: 6px 10px;
-    font-size: 0.8rem;
+    padding: 5px 10px;
+    font-size: 0.78rem;
     font-weight: 700;
     text-align: center;
     flex-shrink: 0;
@@ -292,7 +307,22 @@
     justify-content: center;
     gap: 8px;
     flex-wrap: wrap;
-    min-height: 34px;
+    min-height: 31px;
+  }
+
+  .progress-track {
+    width: 100%;
+    height: 3.5px;
+    background: rgba(56, 189, 248, 0.2);
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #22c55e, #fde047, #f97316);
+    transition: width 0.35s ease;
   }
 
   .skip-peek-btn {
@@ -301,12 +331,12 @@
     border: 1px solid #ffffff;
     padding: 2px 10px;
     border-radius: 999px;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     cursor: pointer;
   }
 
-  /* ================= MAIN MAP WORKSPACE ================= */
+  /* ================= MAIN MAP WORKSPACE + ZOOM CONTROLS ================= */
   #mapContainer {
     flex: 1;
     min-height: 0;
@@ -317,7 +347,9 @@
     background: radial-gradient(circle at center, #162442 0%, #070e20 100%);
     overflow: hidden;
     touch-action: none;
+    cursor: grab;
   }
+  #mapContainer.panning { cursor: grabbing; }
 
   #indiaSvg {
     width: 100%;
@@ -335,6 +367,74 @@
     z-index: 15;
   }
 
+  /* Floating Zoom & Pan Control Pill */
+  .zoom-controls {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    z-index: 18;
+    background: rgba(15, 23, 42, 0.86);
+    border: 1.5px solid rgba(56, 189, 248, 0.5);
+    border-radius: 14px;
+    padding: 5px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+  }
+
+  .z-ctrl-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(30, 58, 138, 0.75);
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+  }
+
+  .z-ctrl-btn:active { transform: scale(0.93); }
+  .z-ctrl-btn:hover { background: #2563eb; }
+  .z-ctrl-btn.reset-btn { background: rgba(249, 115, 22, 0.85); font-size: 0.78rem; }
+
+  .zoom-level-badge {
+    font-size: 0.62rem;
+    font-weight: 800;
+    color: #fde047;
+    text-align: center;
+    line-height: 1.1;
+  }
+
+  /* Floating Streak Combo Toast */
+  #comboToast {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%) scale(0.8);
+    background: linear-gradient(135deg, #f97316, #eab308);
+    color: #0f172a;
+    border: 2px solid #ffffff;
+    padding: 5px 14px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 900;
+    box-shadow: 0 8px 22px rgba(249, 115, 22, 0.6);
+    z-index: 20;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s, transform 0.25s;
+  }
+  #comboToast.show {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+
   .state-slot {
     stroke-linejoin: round;
     stroke-linecap: round;
@@ -343,18 +443,24 @@
   }
 
   .state-slot.hint-pulse {
-    animation: hintGlow 0.9s ease-in-out infinite alternate;
+    animation: hintGlow 0.85s ease-in-out infinite alternate;
   }
 
   @keyframes hintGlow {
-    from { fill: rgba(250, 204, 21, 0.22); stroke: #fde047; stroke-width: 2.2; }
-    to { fill: rgba(249, 115, 22, 0.55); stroke: #ffffff; stroke-width: 3; }
+    from { fill: rgba(250, 204, 21, 0.25); stroke: #fde047; stroke-width: 2; }
+    to { fill: rgba(249, 115, 22, 0.6); stroke: #ffffff; stroke-width: 3.2; }
   }
 
   .state-slot.selected-explore {
     stroke: #fde047 !important;
     stroke-width: 2.4 !important;
-    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.8));
+    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.85));
+  }
+
+  .state-slot.line-highlight {
+    stroke: #fde047 !important;
+    stroke-width: 2.2 !important;
+    filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.75));
   }
 
   .state-label {
@@ -394,7 +500,7 @@
     background: rgba(15, 23, 42, 0.86);
     border: 1px solid rgba(56, 189, 248, 0.45);
     color: #bae6fd;
-    font-size: 0.68rem;
+    font-size: 0.67rem;
     font-weight: 700;
     padding: 3px 9px;
     border-radius: 999px;
@@ -409,7 +515,7 @@
     background: rgba(15, 23, 42, 0.86);
     border: 1px solid rgba(56, 189, 248, 0.35);
     color: #94a3b8;
-    font-size: 0.64rem;
+    font-size: 0.63rem;
     font-weight: 700;
     padding: 3px 8px;
     border-radius: 999px;
@@ -417,12 +523,12 @@
     pointer-events: none;
   }
 
-  /* ================= BOTTOM INTERACTIVE PANEL (TRAY / FACT CARD / QUIZ HUD) ================= */
+  /* ================= BOTTOM INTERACTIVE PANEL ================= */
   #bottomPanel {
     height: 118px;
     background: #0c1428;
     border-top: 2px solid var(--gold);
-    padding: 7px 10px;
+    padding: 6px 8px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -433,9 +539,48 @@
     touch-action: pan-x;
   }
 
+  .tray-filter-box {
+    min-width: 84px;
+    max-width: 84px;
+    height: 98px;
+    background: rgba(30, 41, 59, 0.9);
+    border: 1.4px solid rgba(253, 224, 71, 0.45);
+    border-radius: 12px;
+    padding: 6px 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .tray-search-input {
+    width: 100%;
+    padding: 5px 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.5);
+    background: #0f172a;
+    color: #ffffff;
+    font-size: 0.68rem;
+    font-weight: 700;
+    outline: none;
+  }
+
+  .tray-sort-btn {
+    width: 100%;
+    padding: 5px 4px;
+    border-radius: 8px;
+    border: 1px solid rgba(253, 224, 71, 0.5);
+    background: rgba(249, 115, 22, 0.25);
+    color: #fde047;
+    font-size: 0.65rem;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
   .tray-card {
-    min-width: 92px;
-    height: 96px;
+    min-width: 90px;
+    height: 98px;
     background: linear-gradient(160deg, rgba(255,255,255,0.11), rgba(255,255,255,0.03));
     border: 1.6px solid rgba(56, 189, 248, 0.65);
     border-radius: 12px;
@@ -458,14 +603,14 @@
   }
 
   .tray-card svg {
-    width: 54px;
-    height: 52px;
+    width: 52px;
+    height: 50px;
     pointer-events: none;
     filter: drop-shadow(0 2px 3px rgba(0,0,0,0.7));
   }
 
   .tray-card span {
-    font-size: 0.66rem;
+    font-size: 0.64rem;
     font-weight: 800;
     text-align: center;
     color: #ffffff;
@@ -477,7 +622,7 @@
     width: 100%;
     text-align: center;
     color: #fde047;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
     display: flex;
     flex-direction: column;
@@ -493,11 +638,11 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.9));
+    gap: 10px;
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.45), rgba(15, 23, 42, 0.92));
     border: 1.5px solid rgba(56, 189, 248, 0.55);
     border-radius: 14px;
-    padding: 8px 14px;
+    padding: 7px 12px;
     overflow: hidden;
   }
 
@@ -509,13 +654,13 @@
   .fact-title-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     margin-bottom: 3px;
   }
 
   .fact-state-name {
-    font-size: 0.94rem;
+    font-size: 0.9rem;
     font-weight: 800;
     color: #fde047;
   }
@@ -524,16 +669,16 @@
     background: rgba(34, 197, 94, 0.22);
     border: 1px solid #4ade80;
     color: #bbf7d0;
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 800;
     padding: 1px 8px;
     border-radius: 999px;
   }
 
   .fact-body {
-    font-size: 0.78rem;
+    font-size: 0.76rem;
     color: #e2e8f0;
-    line-height: 1.4;
+    line-height: 1.38;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -544,15 +689,15 @@
     background: linear-gradient(135deg, #f97316, #ea580c);
     color: #ffffff;
     border: none;
-    padding: 8px 12px;
-    border-radius: 11px;
-    font-size: 0.76rem;
+    padding: 8px 11px;
+    border-radius: 10px;
+    font-size: 0.74rem;
     font-weight: 800;
     cursor: pointer;
     flex-shrink: 0;
   }
 
-  /* Reverse Quiz Strip inside Bottom Panel */
+  /* Quiz / Map Work Strip */
   .quiz-strip {
     width: 100%;
     height: 100%;
@@ -563,7 +708,7 @@
     background: linear-gradient(135deg, rgba(124, 58, 237, 0.3), rgba(15, 23, 42, 0.92));
     border: 1.5px solid rgba(167, 139, 250, 0.65);
     border-radius: 14px;
-    padding: 8px 14px;
+    padding: 8px 12px;
   }
 
   .quiz-q-col {
@@ -572,23 +717,17 @@
   }
 
   .quiz-meta {
-    font-size: 0.7rem;
+    font-size: 0.68rem;
     font-weight: 800;
     color: #c4b5fd;
     margin-bottom: 2px;
   }
 
   .quiz-prompt {
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 800;
     color: #ffffff;
     line-height: 1.35;
-  }
-
-  .quiz-actions {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
   }
 
   /* Floating 3D Drag Ghost */
@@ -603,10 +742,10 @@
 
   /* ================= FOOTER COPYRIGHT ================= */
   #footerBar {
-    height: 24px;
+    height: 23px;
     background: #040814;
     color: #94a3b8;
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     font-weight: 700;
     display: flex;
     justify-content: center;
@@ -708,39 +847,39 @@
   }
 
   .start-box {
-    background: rgba(15, 23, 42, 0.88);
+    background: rgba(15, 23, 42, 0.9);
     border: 2px solid var(--gold);
     border-radius: 22px;
-    padding: 22px 20px;
+    padding: 20px 18px;
     width: 100%;
     max-width: 460px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
   }
 
   .start-logo {
-    width: 68px;
-    height: 68px;
+    width: 64px;
+    height: 64px;
     border-radius: 50%;
     border: 3px solid var(--gold);
-    margin: 0 auto 10px;
+    margin: 0 auto 8px;
     overflow: hidden;
     background: #ffffff;
   }
 
   .start-logo img { width: 100%; height: 100%; object-fit: cover; }
-  .start-box h1 { font-size: 1.32rem; color: var(--gold); font-weight: 800; line-height: 1.3; }
-  .start-box h2 { font-size: 0.86rem; color: #93c5fd; font-weight: 700; margin: 4px 0 10px; }
+  .start-box h1 { font-size: 1.28rem; color: var(--gold); font-weight: 800; line-height: 1.3; }
+  .start-box h2 { font-size: 0.84rem; color: #93c5fd; font-weight: 700; margin: 4px 0 10px; }
 
   .status-chip {
     display: inline-block;
-    font-size: 0.76rem;
+    font-size: 0.75rem;
     font-weight: 700;
     color: #93c5fd;
     background: rgba(59, 130, 246, 0.16);
     padding: 5px 12px;
     border-radius: 999px;
     border: 1px solid rgba(59, 130, 246, 0.45);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .name-input {
@@ -750,22 +889,22 @@
     border: 2px solid var(--gold);
     background: rgba(255,255,255,0.08);
     color: #ffffff;
-    font-size: 0.94rem;
+    font-size: 0.92rem;
     font-weight: 700;
     text-align: center;
     outline: none;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .start-guide {
     background: rgba(255,255,255,0.06);
     border: 1px solid rgba(56, 189, 248, 0.35);
     border-radius: 14px;
-    padding: 11px 13px;
+    padding: 10px 12px;
     text-align: left;
-    font-size: 0.8rem;
-    line-height: 1.55;
-    margin-bottom: 14px;
+    font-size: 0.78rem;
+    line-height: 1.52;
+    margin-bottom: 12px;
     color: #e2e8f0;
   }
 
@@ -775,7 +914,7 @@
     color: #ffffff;
     border: 2px solid #bbf7d0;
     padding: 12px 20px;
-    font-size: 1rem;
+    font-size: 0.98rem;
     font-weight: 800;
     border-radius: 14px;
     cursor: pointer;
@@ -784,48 +923,57 @@
 
   .cta-primary:disabled { opacity: 0.55; cursor: wait; }
 
+  /* Certificate-Style Report Card */
+  .cert-banner {
+    background: linear-gradient(135deg, rgba(30, 58, 138, 0.5), rgba(249, 115, 22, 0.25));
+    border: 1.5px dashed var(--gold);
+    border-radius: 14px;
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+
   .report-stats-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin: 12px 0;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin: 10px 0;
   }
 
   .r-stat {
     background: rgba(255,255,255,0.08);
     border: 1px solid rgba(148,163,184,0.3);
-    border-radius: 12px;
-    padding: 10px 6px;
+    border-radius: 11px;
+    padding: 8px 4px;
   }
 
-  .r-stat strong { display: block; font-size: 1.15rem; color: var(--gold); }
-  .r-stat span { font-size: 0.7rem; color: #cbd5e1; font-weight: 700; }
+  .r-stat strong { display: block; font-size: 1.02rem; color: var(--gold); }
+  .r-stat span { font-size: 0.65rem; color: #cbd5e1; font-weight: 700; }
 
   .hint-list-box {
     background: rgba(249, 115, 22, 0.14);
     border: 1px solid rgba(249, 115, 22, 0.45);
     border-radius: 12px;
-    padding: 10px;
-    font-size: 0.78rem;
+    padding: 9px;
+    font-size: 0.76rem;
     color: #fed7aa;
     text-align: left;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
 
   .modal-btn-row {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
-    margin-top: 10px;
+    margin-top: 8px;
   }
 
   .m-btn {
     flex: 1;
-    min-width: 110px;
+    min-width: 105px;
     padding: 10px 12px;
     border-radius: 11px;
     border: none;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 800;
     cursor: pointer;
     color: #ffffff;
@@ -846,7 +994,7 @@
     border-left: 4px solid var(--accent);
     border-radius: 12px;
     padding: 12px 14px;
-    font-size: 0.84rem;
+    font-size: 0.83rem;
     line-height: 1.6;
     margin-bottom: 12px;
     color: #e2e8f0;
@@ -877,10 +1025,10 @@
   .lock-card p { color: #cbd5e1; font-size: 0.92rem; margin-bottom: 12px; }
 
   @media (max-width: 520px) {
-    .brand-title { font-size: 0.82rem; }
-    .hdr-btn { padding: 4px 7px; font-size: 0.68rem; }
-    .zone-btn { font-size: 0.62rem; padding: 5px 1px; }
-    .mode-btn { font-size: 0.68rem; }
+    .brand-title { font-size: 0.8rem; }
+    .hdr-btn { padding: 4px 6px; font-size: 0.66rem; }
+    .mode-btn { font-size: 0.65rem; padding: 5px 2px; }
+    .zone-btn { font-size: 0.66rem; padding: 5px 7px; }
     #bottomPanel { height: 112px; }
   }
 </style>
@@ -900,6 +1048,7 @@
     </div>
 
     <div class="header-actions">
+      <div class="streak-pill" id="streakBadge">🔥 0x</div>
       <div class="star-pill" id="starCounter">⭐ 0</div>
       <button class="hdr-btn intro-btn" id="introBtn" onclick="openIntroModal()">🎙️ परिचय</button>
       <a href="https://wa.me/919251477188?text=%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20%E0%A4%8B%E0%A4%B7%E0%A4%BF%20%E0%A4%B8%E0%A4%B0!%20%E0%A4%AE%E0%A5%88%E0%A4%82%20Gyanu%20AI%20%E0%A4%95%E0%A4%BE%20%E0%A4%AD%E0%A4%BE%E0%A4%B0%E0%A4%A4%20%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%9A%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%B0%20%E0%A4%B2%E0%A5%88%E0%A4%AC%20(indiamapbyrishisir.vercel.app)%20%E0%A4%89%E0%A4%AA%E0%A4%AF%E0%A5%8B%E0%A4%97%20%E0%A4%95%E0%A4%B0%20%E0%A4%B0%E0%A4%B9%E0%A4%BE%2F%E0%A4%B0%E0%A4%B9%E0%A5%80%20%E0%A4%B9%E0%A5%82%E0%A4%81%E0%A5%A4%20%E0%A4%AE%E0%A5%87%E0%A4%B0%E0%A4%BE%20%E0%A4%AB%E0%A5%80%E0%A4%A1%E0%A4%AC%E0%A5%88%E0%A4%95%20%E0%A4%B9%E0%A5%88%3A%20" target="_blank" rel="noopener noreferrer" class="hdr-btn wa-btn-top" id="feedbackBtn">💬 फीडबैक</a>
@@ -909,36 +1058,62 @@
   </div>
 
   <div class="nav-strips">
-    <div class="mode-bar">
-      <div class="mode-tabs">
-        <button class="mode-btn" id="modeExploreBtn" onclick="setMode('EXPLORE')">📖 एटलस सीखें</button>
-        <button class="mode-btn active" id="modePuzzleBtn" onclick="setMode('PUZZLE')">🧩 पज़ल अभ्यास</button>
-        <button class="mode-btn" id="modeQuizBtn" onclick="setMode('QUIZ')">🏆 बोर्ड क्विज़</button>
-      </div>
-      <div class="mode-tools" id="modeTools">
-        <button class="mini-tool" id="linesToggleBtn" onclick="toggleGeoLines()" style="display:none;">🧭 कर्क/मानक रेखा</button>
-        <button class="mini-tool" id="peekBtn" onclick="triggerPeek()">👁️ नक्शा</button>
-        <button class="mini-tool hint-tool" id="hintBtn" onclick="triggerHint()">💡 हिंट</button>
-        <button class="mini-tool active" id="capToggleBtn" onclick="toggleCapitalQuiz()">राजधानी: ON</button>
-      </div>
+    <div class="mode-tabs">
+      <button class="mode-btn" id="modeExploreBtn" onclick="setMode('EXPLORE')">📖 एटलस सीखें</button>
+      <button class="mode-btn active" id="modePuzzleBtn" onclick="setMode('PUZZLE')">🧩 पज़ल अभ्यास</button>
+      <button class="mode-btn" id="modeQuizBtn" onclick="setMode('QUIZ')">🏆 बोर्ड क्विज़</button>
+      <button class="mode-btn" id="modeMapWorkBtn" onclick="setMode('MAPWORK')">📍 मैप वर्क</button>
     </div>
 
-    <div class="zones-grid">
-      <button class="zone-btn active" id="zNORTH" onclick="loadZone('NORTH')">1. उत्तर</button>
-      <button class="zone-btn" id="zWEST_CENTRAL" onclick="loadZone('WEST_CENTRAL')">2. पश्चिम/मध्य</button>
-      <button class="zone-btn" id="zSOUTH" onclick="loadZone('SOUTH')">3. दक्षिण</button>
-      <button class="zone-btn" id="zEAST" onclick="loadZone('EAST')">4. पूर्व</button>
-      <button class="zone-btn" id="zNORTHEAST" onclick="loadZone('NORTHEAST')">5. उत्तर-पूर्व</button>
-      <button class="zone-btn" id="zALL" onclick="loadZone('ALL')">6. संपूर्ण भारत</button>
+    <div class="tools-and-zones">
+      <div class="mode-tools" id="modeTools">
+        <!-- Explore tools -->
+        <button class="mini-tool active" id="tropicBtn" onclick="toggleLineMode('TROPIC')" style="display:none;">🧭 कर्क रेखा (8 राज्य)</button>
+        <button class="mini-tool" id="istBtn" onclick="toggleLineMode('IST')" style="display:none;">🧭 मानक याम्योत्तर (5)</button>
+        <button class="mini-tool" id="labelModeBtn" onclick="cycleLabelMode()" style="display:none;">🏷️ राज्य + राजधानी</button>
+
+        <!-- Puzzle & Quiz tools -->
+        <button class="mini-tool" id="peekBtn" onclick="triggerPeek()">👁️ नक्शा</button>
+        <button class="mini-tool hint-tool" id="hintBtn" onclick="triggerHint()">💡 हिंट (Auto-Zoom)</button>
+        <button class="mini-tool active" id="capToggleBtn" onclick="toggleCapitalQuiz()">राजधानी: ON</button>
+
+        <!-- MapWork tools -->
+        <button class="mini-tool active" id="mwLearnBtn" onclick="setMapWorkSub('LEARN')" style="display:none;">👁️ पिन देखें</button>
+        <button class="mini-tool" id="mwTestBtn" onclick="setMapWorkSub('TEST')" style="display:none;">🎯 मैप टेस्ट</button>
+        <button class="mini-tool active" id="mwCatAll" onclick="setMapWorkCat('all')" style="display:none;">सभी (23)</button>
+        <button class="mini-tool" id="mwCatDam" onclick="setMapWorkCat('dam')" style="display:none;">💧 बाँध</button>
+        <button class="mini-tool" id="mwCatPort" onclick="setMapWorkCat('port')" style="display:none;">⚓ बंदरगाह</button>
+        <button class="mini-tool" id="mwCatPeak" onclick="setMapWorkCat('peak')" style="display:none;">⛰️ चोटियाँ/खनिज</button>
+      </div>
+
+      <div class="zones-scroll" id="zonesBar">
+        <button class="zone-btn active" id="zNORTH" onclick="loadZone('NORTH')">उत्तर</button>
+        <button class="zone-btn" id="zWEST_CENTRAL" onclick="loadZone('WEST_CENTRAL')">पश्चिम-मध्य</button>
+        <button class="zone-btn" id="zSOUTH" onclick="loadZone('SOUTH')">दक्षिण</button>
+        <button class="zone-btn" id="zEAST" onclick="loadZone('EAST')">पूर्व</button>
+        <button class="zone-btn" id="zNORTHEAST" onclick="loadZone('NORTHEAST')">उ.-पूर्व</button>
+        <button class="zone-btn" id="zALL" onclick="loadZone('ALL')">संपूर्ण भारत (36)</button>
+      </div>
     </div>
   </div>
 </div>
 
 <div id="voiceBanner"><span id="bannerText">असली भारत का नक्शा लोड हो रहा है...</span></div>
+<div class="progress-track"><div class="progress-fill" id="zoneProgressBar"></div></div>
 
 <div id="mapContainer">
   <canvas id="confettiCanvas"></canvas>
   <svg id="indiaSvg" viewBox="0 0 600 660" preserveAspectRatio="xMidYMid meet"></svg>
+
+  <!-- Floating Zoom Controls (Mobile + Smart Board) -->
+  <div class="zoom-controls" title="नक्शा ज़ूम कंट्रोल">
+    <button class="z-ctrl-btn" onclick="zoomIn()" aria-label="Zoom In">➕</button>
+    <div class="zoom-level-badge" id="zoomLevelText">1.0x</div>
+    <button class="z-ctrl-btn" onclick="zoomOut()" aria-label="Zoom Out">➖</button>
+    <button class="z-ctrl-btn reset-btn" onclick="resetZoom()" aria-label="Reset Zoom">🎯</button>
+  </div>
+
+  <div id="comboToast">🔥 3x Combo! +5 ⭐</div>
   <div class="map-hud-pill" id="zoneProgressPill">0 / 0</div>
   <div id="mapSourceTag">GeoJSON Atlas</div>
 </div>
@@ -954,14 +1129,14 @@
     <div class="start-logo">
       <img src="channels4_profile (1).jpg" alt="Gyanu AI" onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 120 120%22><rect width=%22120%22 height=%22120%22 rx=%2260%22 fill=%22%231e3a8a%22/><text x=%2260%22 y=%2260%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2217%22 fill=%22%23fde047%22 text-anchor=%22middle%22>Gyanu AI</text><text x=%2260%22 y=%2280%22 font-family=%22Arial%22 font-weight=%22bold%22 font-size=%2211%22 fill=%22%23ffffff%22 text-anchor=%22middle%22>By Rishi Sir</text></svg>';" />
     </div>
-    <h1 id="ovTitle">भारत मानचित्र एवं भूगोल लैब 🗺️</h1>
-    <h2 id="ovSub">कक्षा 9 व 10 (NCERT / RBSE / CBSE) • Gyanu AI by Rishi Sir</h2>
+    <h1>भारत मानचित्र एवं भूगोल लैब 🗺️</h1>
+    <h2>28 राज्य + 8 केंद्र शासित प्रदेश • कक्षा 9–10 (NCERT / RBSE / CBSE)</h2>
     <div class="status-chip" id="geoStatus">⏳ असली भारत एटलस GeoJSON लोड हो रहा है...</div>
     <input type="text" id="studentNameInput" class="name-input" placeholder="अपना नाम लिखें (Enter Your Name)" maxlength="20" />
-    <div class="start-guide" id="ovGuide">
-      1️⃣ <strong>📖 एटलस सीखें:</strong> किसी भी राज्य पर टैप करके राजधानी, कर्क रेखा व बोर्ड भूगोल तथ्य सीखें।<br>
-      2️⃣ <strong>🧩 पज़ल अभ्यास:</strong> नीचे से राज्य <b>ड्रैग</b> करें या <b>टैप-टू-प्लेस</b> से सही स्थान पर जोड़ें।<br>
-      3️⃣ <strong>🏆 बोर्ड क्विज़:</strong> राजधानी व भूगोल संकेतों के आधार पर नक्शे में राज्य पहचानकर रिपोर्ट कार्ड पाएँ!
+    <div class="start-guide">
+      1️⃣ <strong>📖 एटलस सीखें:</strong> सभी <b>36 राज्य/UT</b>, कर्क रेखा (8 राज्य) व मानक याम्योत्तर (5 राज्य) सीखें।<br>
+      2️⃣ <strong>🧩 पज़ल + 🔍 स्मार्ट ज़ूम:</strong> नक्शे को <b>➕/➖ या 2-फिंगर पिंच</b> से ज़ूम करें और राज्यों को ड्रैग या टैप से जोड़ें।<br>
+      3️⃣ <strong>📍 बोर्ड मैप वर्क & 🏆 क्विज़:</strong> प्रमुख बाँध, बंदरगाह, चोटियाँ और राजधानियाँ चिह्नित कर सर्टिफिकेट पाएँ!
     </div>
     <button class="cta-primary" id="startBtn" disabled>⏳ नक्शा तैयार हो रहा है...</button>
   </div>
@@ -976,17 +1151,22 @@
   </div>
 </div>
 
-<!-- ZONE REPORT CARD MODAL -->
+<!-- CERTIFICATE-STYLE ZONE REPORT CARD MODAL -->
 <div class="modal-backdrop" id="reportModal" onclick="if(event.target===this) closeReportModal()">
   <div class="modal-card">
-    <h2 id="repTitle" style="color:#fde047;font-size:1.2rem;">🏆 ज़ोन पूरा हुआ!</h2>
-    <p id="repSub" style="font-size:0.84rem;color:#cbd5e1;margin-top:4px;"></p>
+    <div class="cert-banner">
+      <div style="font-size:0.7rem;color:#93c5fd;font-weight:800;">🦉 GYANU AI BY RISHI SIR • GEOGRAPHY LAB</div>
+      <h2 id="repTitle" style="color:#fde047;font-size:1.18rem;margin-top:3px;">🏆 ज़ोन सर्टिफिकेट व रिपोर्ट कार्ड!</h2>
+      <p id="repSub" style="font-size:0.82rem;color:#e2e8f0;margin-top:4px;"></p>
+    </div>
     <div class="report-stats-grid">
       <div class="r-stat"><strong id="repAcc">100%</strong><span id="repAccLbl">सटीकता</span></div>
+      <div class="r-stat"><strong id="repCombo">0x</strong><span id="repComboLbl">बेस्ट कॉम्बो</span></div>
       <div class="r-stat"><strong id="repStars">+40</strong><span id="repStarsLbl">स्टार्स</span></div>
       <div class="r-stat"><strong id="repTotal">8/8</strong><span id="repTotalLbl">पूरे किए</span></div>
     </div>
     <div class="hint-list-box" id="repHintBox" style="display:none;"></div>
+    <div style="font-size:0.7rem;color:#94a3b8;margin-top:4px;">हस्ताक्षर: ऋषि सर (Gyanu AI Digital Education)</div>
     <div class="modal-btn-row">
       <button class="m-btn orange" id="repReplayBtn" onclick="replayCurrentZone()">🔄 दोबारा अभ्यास</button>
       <button class="m-btn blue" id="repNextBtn" onclick="goNextZone()">अगला ज़ोन ⏭️</button>
@@ -1000,11 +1180,11 @@
 <!-- STUDENT NAME CHANGE MODAL -->
 <div class="modal-backdrop" id="nameModal" onclick="if(event.target===this) closeNameModal()">
   <div class="modal-card" style="max-width:360px;">
-    <h3 id="nmTitle" style="color:#fde047;margin-bottom:8px;">👋 अपना नाम बदलें</h3>
+    <h3 style="color:#fde047;margin-bottom:8px;">👋 अपना नाम बदलें</h3>
     <input type="text" id="editNameInput" class="name-input" placeholder="अपना नाम लिखें..." maxlength="20" />
     <div class="modal-btn-row">
-      <button class="m-btn red" onclick="closeNameModal()" id="nmCancelBtn">रद्द करें</button>
-      <button class="m-btn green" onclick="saveEditedName()" id="nmSaveBtn">सेव करें ✨</button>
+      <button class="m-btn red" onclick="closeNameModal()">रद्द करें</button>
+      <button class="m-btn green" onclick="saveEditedName()">सेव करें ✨</button>
     </div>
   </div>
 </div>
@@ -1013,21 +1193,21 @@
 <div class="modal-backdrop" id="introModal" onclick="if(event.target===this) closeIntroModal()">
   <div class="modal-card wide-card">
     <div class="modal-head">
-      <h2 id="introHead">🎙️ भारत मानचित्र लैब — परिचय</h2>
+      <h2>🎙️ भारत मानचित्र लैब — परिचय</h2>
       <button class="close-x" onclick="closeIntroModal()">✕</button>
     </div>
-    <div class="intro-box" id="introBody">
+    <div class="intro-box">
       <p><strong>नमस्ते विद्यार्थियों!</strong> <strong>GYANU AI by Rishi Sir</strong> के <strong>भारत मानचित्र एवं भूगोल लैब (कक्षा 9 व 10)</strong> में आपका स्वागत है।</p>
       <ol>
-        <li><strong>📖 एटलस सीखें:</strong> किसी भी राज्य पर टैप करें और उसकी राजधानी, कर्क रेखा (23°30'N), मानक याम्योत्तर (82°30'E) व बोर्ड परीक्षा के मुख्य भूगोल तथ्य जानें।</li>
-        <li><strong>🧩 पज़ल अभ्यास:</strong> नीचे ट्रे से राज्य को खींचकर (Drag) या टैप करके (Tap-to-Place) नक्शे में उसकी सही जगह पर लगाएँ।</li>
-        <li><strong>🏆 बोर्ड क्विज़:</strong> राजधानी और भूगोल प्रश्नों को पढ़कर सीधे नक्शे पर सही राज्य पर टैप करें और अंत में अपना रिपोर्ट कार्ड देखें।</li>
+        <li><strong>📖 एटलस सीखें:</strong> सभी 28 राज्यों व 8 केंद्र शासित प्रदेशों की राजधानी, कर्क रेखा (8 राज्य), मानक याम्योत्तर (5 राज्य) और बोर्ड भूगोल तथ्य जानें।</li>
+        <li><strong>🧩 पज़ल अभ्यास + ज़ूम:</strong> नक्शे को <strong>➕ / ➖ या दो उँगलियों से ज़ूम</strong> करके छोटे राज्यों (गोवा, सिक्किम, दिल्ली, पूर्वोत्तर) को आसानी से ड्रैग या टैप करके लगाएँ।</li>
+        <li><strong>🏆 बोर्ड क्विज़ व 📍 मैप वर्क:</strong> राजधानियाँ तथा प्रमुख बाँध (भाखड़ा, टिहरी, हीराकुंड), बंदरगाह (कांडला, मुंबई, कोच्चि, पारादीप) व चोटियाँ नक्शे पर चिह्नित करें।</li>
       </ol>
-      <p style="margin-top:6px;color:#86efac;">💬 किसी भी सुझाव या अन्य विषय के लिए ऊपर हरे <strong>फीडबैक</strong> बटन से सीधे <strong>ऋषि सर</strong> को WhatsApp पर जुड़ें।</p>
+      <p style="margin-top:6px;color:#86efac;">💬 किसी भी सुझाव के लिए ऊपर हरे <strong>फीडबैक</strong> बटन से सीधे <strong>ऋषि सर</strong> को WhatsApp पर जुड़ें।</p>
     </div>
     <div class="modal-btn-row">
-      <button class="m-btn orange" id="playIntroBtn" onclick="playIntroAudio()">🔊 परिचय सुनें (Audio Guide)</button>
-      <button class="m-btn red" id="stopIntroBtn" onclick="stopIntroAudio()">⏹ रोकें</button>
+      <button class="m-btn orange" onclick="playIntroAudio()">🔊 परिचय सुनें (Audio Guide)</button>
+      <button class="m-btn red" onclick="stopIntroAudio()">⏹ रोकें</button>
     </div>
   </div>
 </div>
@@ -1070,7 +1250,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ================= 3. SAFE STORAGE & BILINGUAL UI DICTIONARY ================= */
+/* ================= 3. SAFE STORAGE & BILINGUAL UI ================= */
 const KEY_NAME = 'gyanu_indiamap_name_v1';
 const KEY_STARS = 'gyanu_indiamap_stars_v1';
 const KEY_ZONES = 'gyanu_indiamap_zones_v1';
@@ -1094,6 +1274,9 @@ try {
   if (Array.isArray(cz)) completedZones = cz;
 } catch (e) { completedZones = []; }
 
+const TROPIC_STATES = ['GJ', 'RJ', 'MP', 'CG', 'JH', 'WB', 'TR', 'MZ'];
+const IST_STATES = ['UP', 'MP', 'CG', 'OD', 'AP'];
+
 const UI_TEXT = {
   hi: {
     brandTitle: '🗺️ भारत मानचित्र लैब (कक्षा 9–10)',
@@ -1103,43 +1286,45 @@ const UI_TEXT = {
     modeExplore: '📖 एटलस सीखें',
     modePuzzle: '🧩 पज़ल अभ्यास',
     modeQuiz: '🏆 बोर्ड क्विज़',
-    linesBtn: '🧭 कर्क/मानक रेखा',
+    modeMapWork: '📍 मैप वर्क',
     peekBtn: '👁️ नक्शा',
     hintBtn: '💡 हिंट',
     capOn: 'राजधानी: ON',
     capOff: 'राजधानी: OFF',
+    labelModes: ['🏷️ राज्य + राजधानी', '🏷️ केवल राज्य', '🏷️ खाली नक्शा'],
     zones: {
-      NORTH: '1. उत्तर',
-      WEST_CENTRAL: '2. पश्चिम/मध्य',
-      SOUTH: '3. दक्षिण',
-      EAST: '4. पूर्व',
-      NORTHEAST: '5. उत्तर-पूर्व',
-      ALL: '6. संपूर्ण भारत'
+      NORTH: 'उत्तर',
+      WEST_CENTRAL: 'पश्चिम-मध्य',
+      SOUTH: 'दक्षिण',
+      EAST: 'पूर्व',
+      NORTHEAST: 'उ.-पूर्व',
+      ALL: 'संपूर्ण भारत (36)'
     },
     zoneNamesFull: {
-      NORTH: 'उत्तर भारत ज़ोन',
-      WEST_CENTRAL: 'पश्चिम व मध्य भारत ज़ोन',
-      SOUTH: 'दक्षिण भारत ज़ोन',
-      EAST: 'पूर्व भारत ज़ोन',
-      NORTHEAST: 'उत्तर-पूर्व (सेवन सिस्टर्स + सिक्किम)',
-      ALL: 'संपूर्ण भारत एटलस'
+      NORTH: 'उत्तर भारत ज़ोन (6 राज्य + 3 UT)',
+      WEST_CENTRAL: 'पश्चिम व मध्य भारत ज़ोन (6 राज्य + 1 UT)',
+      SOUTH: 'दक्षिण भारत ज़ोन (5 राज्य + 2 UT)',
+      EAST: 'पूर्व भारत ज़ोन (4 राज्य + 1 UT)',
+      NORTHEAST: 'उत्तर-पूर्व ज़ोन (8 राज्य)',
+      ALL: 'संपूर्ण भारत एटलस (28 राज्य + 8 UT)'
     },
     skipBtn: '⏭️ अभी शुरू करें',
-    peekWait: (s) => `👁️ नक्शा याद करें... (${s}s) — या "अभी शुरू करें" दबाएँ`,
-    puzzleReady: 'नीचे से राज्य खींचकर रखें, या किसी कार्ड पर टैप करके नक्शे में उसकी सही जगह टैप करें!',
-    exploreReady: '📖 किसी भी राज्य पर टैप करें और उसकी राजधानी व कक्षा 9–10 भूगोल तथ्य जानें!',
-    tapPrompt: (nm) => `🎯 "${nm}" चुना गया! अब नक्शे पर इसकी सही जगह टैप करें (या ड्रैग करें)।`,
+    peekWait: (s) => `👁️ नक्शा याद करें... (${s}s)`,
+    puzzleReady: 'नीचे से राज्य खींचें या टैप करके नक्शे में रखें! छोटे राज्यों के लिए ➕ ज़ूम करें।',
+    exploreReady: '📖 किसी भी राज्य/UT पर टैप करें या ऊपर कर्क रेखा / मानक याम्योत्तर देखें!',
+    tapPrompt: (nm) => `🎯 "${nm}" चुना गया! अब नक्शे पर इसकी सही जगह टैप करें।`,
     zoneDoneTray: (nm) => `🏆 शाबाश ${nm}! यह ज़ोन पूरा हो गया!`,
-    repTitle: '🏆 ज़ोन रिपोर्ट कार्ड!',
+    repTitle: '🏆 ज़ोन सर्टिफिकेट व रिपोर्ट कार्ड!',
     repAccLbl: 'सटीकता',
-    repStarsLbl: 'जीते स्टार्स',
+    repComboLbl: 'बेस्ट कॉम्बो',
+    repStarsLbl: 'स्टार्स',
     repTotalLbl: 'सही हल',
     repReplay: '🔄 दोबारा अभ्यास',
     repNext: 'अगला ज़ोन ⏭️',
     repShare: '📲 रिपोर्ट WhatsApp पर शेयर करें',
     listenFact: '🔊 सुनें',
     capitalLabel: 'राजधानी:',
-    quizTapHint: 'नक्शे पर सही राज्य पर टैप करें!',
+    quizTapHint: 'नक्शे पर सही राज्य/UT पर टैप करें!',
     tropicLabel: "कर्क रेखा (23°30'N)",
     meridianLabel: "मानक याम्योत्तर (82°30'E)"
   },
@@ -1151,50 +1336,52 @@ const UI_TEXT = {
     modeExplore: '📖 Explore Atlas',
     modePuzzle: '🧩 Map Puzzle',
     modeQuiz: '🏆 Board Quiz',
-    linesBtn: '🧭 Tropic / IST Line',
+    modeMapWork: '📍 Map Work',
     peekBtn: '👁️ Peek',
     hintBtn: '💡 Hint',
     capOn: 'Capital: ON',
     capOff: 'Capital: OFF',
+    labelModes: ['🏷️ State + Capital', '🏷️ State Only', '🏷️ Blank Map'],
     zones: {
-      NORTH: '1. North',
-      WEST_CENTRAL: '2. West/Central',
-      SOUTH: '3. South',
-      EAST: '4. East',
-      NORTHEAST: '5. North-East',
-      ALL: '6. Full India'
+      NORTH: 'North',
+      WEST_CENTRAL: 'West-Central',
+      SOUTH: 'South',
+      EAST: 'East',
+      NORTHEAST: 'North-East',
+      ALL: 'Full India (36)'
     },
     zoneNamesFull: {
-      NORTH: 'North India Zone',
-      WEST_CENTRAL: 'West & Central India Zone',
-      SOUTH: 'South India Zone',
-      EAST: 'East India Zone',
-      NORTHEAST: 'North-East (Seven Sisters + Sikkim)',
-      ALL: 'Complete India Atlas'
+      NORTH: 'North India Zone (6 States + 3 UTs)',
+      WEST_CENTRAL: 'West & Central Zone (6 States + 1 UT)',
+      SOUTH: 'South India Zone (5 States + 2 UTs)',
+      EAST: 'East India Zone (4 States + 1 UT)',
+      NORTHEAST: 'North-East Zone (8 States)',
+      ALL: 'Complete India Atlas (28 States + 8 UTs)'
     },
     skipBtn: '⏭️ Start Now',
-    peekWait: (s) => `👁️ Memorize the map... (${s}s) — or tap "Start Now"`,
-    puzzleReady: 'Drag a state onto the map, OR tap a card below then tap its slot on the map!',
-    exploreReady: '📖 Tap any state on the map to view its capital & Class 9–10 Geography fact!',
-    tapPrompt: (nm) => `🎯 "${nm}" selected! Now tap its correct position on the map.`,
+    peekWait: (s) => `👁️ Memorize the map... (${s}s)`,
+    puzzleReady: 'Drag a piece or tap a card below then tap its spot! Use ➕ Zoom for small states.',
+    exploreReady: '📖 Tap any State/UT or toggle Tropic of Cancer / Standard Meridian above!',
+    tapPrompt: (nm) => `🎯 "${nm}" selected! Now tap its correct spot on the map.`,
     zoneDoneTray: (nm) => `🏆 Great job ${nm}! Zone completed!`,
-    repTitle: '🏆 Zone Report Card!',
+    repTitle: '🏆 Zone Certificate & Report Card!',
     repAccLbl: 'Accuracy',
-    repStarsLbl: 'Stars Earned',
+    repComboLbl: 'Best Combo',
+    repStarsLbl: 'Stars',
     repTotalLbl: 'Solved',
     repReplay: '🔄 Practice Again',
     repNext: 'Next Zone ⏭️',
     repShare: '📲 Share Report on WhatsApp',
     listenFact: '🔊 Listen',
     capitalLabel: 'Capital:',
-    quizTapHint: 'Tap the matching state directly on the map!',
+    quizTapHint: 'Tap the matching State/UT directly on the map!',
     tropicLabel: "Tropic of Cancer (23°30'N)",
     meridianLabel: "Std. Meridian (82°30'E)"
   }
 };
 
-const INTRO_SCRIPT_HI = "नमस्ते विद्यार्थियों! ज्ञानू एआई बाय ऋषि सर के भारत मानचित्र एवं भूगोल लैब में आपका स्वागत है। कक्षा 9 और 10 के छात्रों के लिए इसमें तीन विशेष मोड दिए गए हैं। एटलस सीखें मोड में किसी भी राज्य पर टैप करके उसकी राजधानी, कर्क रेखा, मानक याम्योत्तर और बोर्ड परीक्षा के मुख्य तथ्य जानें। पज़ल अभ्यास मोड में राज्यों को ड्रैग करके या टैप-टू-प्लेस से नक्शे में जोड़ें। और बोर्ड क्विज़ मोड में राजधानी व भूगोल संकेतों के आधार पर नक्शे में सही राज्य चुनकर अपना रिपोर्ट कार्ड पाएँ।";
-const INTRO_SCRIPT_EN = "Welcome students to the India Map and Geography Lab by Gyanu AI by Rishi Sir, designed for Class 9 and 10 learners. Use Explore Atlas mode to tap any state and learn its capital, Tropic of Cancer, Standard Meridian, and key Geography board facts. Practice in Map Puzzle mode using drag-and-drop or tap-to-place, and test yourself in Board Quiz mode to earn your Zone Report Card.";
+const INTRO_SCRIPT_HI = "नमस्ते विद्यार्थियों! ज्ञानू एआई बाय ऋषि सर के भारत मानचित्र एवं भूगोल लैब में आपका स्वागत है। कक्षा 9 और 10 के छात्रों के लिए इसमें सभी 28 राज्य और 8 केंद्र शासित प्रदेश शामिल हैं। एटलस सीखें मोड में किसी भी राज्य पर टैप करके उसकी राजधानी, कर्क रेखा के 8 राज्य, मानक याम्योत्तर के 5 राज्य और बोर्ड परीक्षा के मुख्य तथ्य जानें। पज़ल अभ्यास मोड में नक्शे को ज़ूम करके छोटे राज्यों को आसानी से ड्रैग या टैप करके लगाएँ। और बोर्ड क्विज़ व मैप वर्क में प्रमुख बाँध, बंदरगाह और चोटियाँ चिह्नित कर सर्टिफिकेट पाएँ।";
+const INTRO_SCRIPT_EN = "Welcome students to the India Map and Geography Lab by Gyanu AI by Rishi Sir, covering all 28 States and 8 Union Territories for Class 9 and 10 learners. Use Explore Atlas mode to inspect capitals, the 8 Tropic of Cancer states, and 5 Standard Meridian states. Use Map Puzzle mode with pinch or button zoom to place states cleanly, and test yourself in Board Quiz and Board Map Work modes.";
 
 const ZONE_ORDER = ['NORTH', 'WEST_CENTRAL', 'SOUTH', 'EAST', 'NORTHEAST', 'ALL'];
 
@@ -1276,6 +1463,28 @@ function addStars(n) {
   document.getElementById('starCounter').textContent = `⭐ ${totalStars}`;
 }
 
+function recordStreakHit() {
+  currentStreak++;
+  if (currentStreak > bestStreak) bestStreak = currentStreak;
+  const badge = document.getElementById('streakBadge');
+  if (currentStreak >= 2) {
+    badge.textContent = `🔥 ${currentStreak}x`;
+    badge.classList.add('show');
+  }
+  if ([3, 5, 8, 12, 18, 25].includes(currentStreak)) {
+    addStars(5);
+    const toast = document.getElementById('comboToast');
+    toast.textContent = `🔥 ${currentStreak}x Combo! +5 ⭐`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+}
+
+function resetStreak() {
+  currentStreak = 0;
+  document.getElementById('streakBadge').classList.remove('show');
+}
+
 /* Confetti Engine */
 const confCanvas = document.getElementById('confettiCanvas');
 const confCtx = confCanvas.getContext('2d');
@@ -1315,7 +1524,7 @@ function animateConfetti() {
 }
 animateConfetti();
 
-/* ================= 5. CLASS 9–10 GEOGRAPHY STATE METADATA ================= */
+/* ================= 5. COMPLETE 28 STATES + 8 UTs & BOARD MAP PINS ================= */
 const STATE_META = {
   "JK": {
     "hi": "जम्मू और कश्मीर",
@@ -1332,8 +1541,9 @@ const STATE_META = {
     ],
     "zone": "NORTH",
     "color": "#fb7185",
-    "factHi": "केंद्र शासित प्रदेश; डल व वुलर (भारत की सबसे बड़ी मीठे पानी की झील) यहीं स्थित हैं।",
-    "factEn": "Union Territory; home to Dal Lake and Wular Lake (India's largest freshwater lake)."
+    "isUT": true,
+    "factHi": "केंद्र शासित प्रदेश; डल झील, वुलर झील (सबसे बड़ी मीठे पानी की झील) व सलाल बाँध यहीं स्थित हैं।",
+    "factEn": "Union Territory; home to Dal Lake, Wular Lake (largest freshwater lake) and Salal Dam."
   },
   "LA": {
     "hi": "लद्दाख",
@@ -1350,6 +1560,7 @@ const STATE_META = {
     ],
     "zone": "NORTH",
     "color": "#f59e0b",
+    "isUT": true,
     "factHi": "भारत का सबसे बड़ा केंद्र शासित प्रदेश व शीत मरुस्थल (Cold Desert); सिंधु नदी यहाँ से बहती है।",
     "factEn": "India's largest Union Territory and a cold desert; the Indus River flows through it."
   },
@@ -1389,6 +1600,27 @@ const STATE_META = {
     "factHi": "पाँच नदियों की भूमि; हरित क्रांति और उपजाऊ जलोढ़ मिट्टी में गेहूँ-धान उत्पादन के लिए प्रसिद्ध।",
     "factEn": "Land of five rivers; fertile alluvial plains famous for the Green Revolution and wheat."
   },
+  "CH": {
+    "hi": "चंडीगढ़ (UT)",
+    "en": "Chandigarh (UT)",
+    "capHi": "चंडीगढ़",
+    "capEn": "Chandigarh",
+    "wrongHi": [
+      "शिमला",
+      "नई दिल्ली"
+    ],
+    "wrongEn": [
+      "Shimla",
+      "New Delhi"
+    ],
+    "zone": "NORTH",
+    "color": "#38bdf8",
+    "isUT": true,
+    "lat": 30.7333,
+    "lon": 76.7794,
+    "factHi": "केंद्र शासित प्रदेश तथा पंजाब व हरियाणा दोनों राज्यों की संयुक्त राजधानी; ली कार्बूजिए द्वारा नियोजित शहर।",
+    "factEn": "Union Territory and joint capital of both Punjab and Haryana; planned by Le Corbusier."
+  },
   "UK": {
     "hi": "उत्तराखंड",
     "en": "Uttarakhand",
@@ -1404,8 +1636,8 @@ const STATE_META = {
     ],
     "zone": "NORTH",
     "color": "#06b6d4",
-    "factHi": "गंगा (गंगोत्री) व यमुना का उद्गम स्थल; टिहरी बाँध व जिम कॉर्बेट राष्ट्रीय उद्यान यहीं स्थित हैं।",
-    "factEn": "Origin of Ganga & Yamuna; home to Tehri Dam and Jim Corbett National Park."
+    "factHi": "गंगा (गंगोत्री) व यमुना का उद्गम स्थल; टिहरी बाँध (भागीरथी नदी) व जिम कॉर्बेट राष्ट्रीय उद्यान यहीं हैं।",
+    "factEn": "Origin of Ganga & Yamuna; home to Tehri Dam (Bhagirathi) and Jim Corbett National Park."
   },
   "HR": {
     "hi": "हरियाणा",
@@ -1440,6 +1672,9 @@ const STATE_META = {
     ],
     "zone": "NORTH",
     "color": "#ef4444",
+    "isUT": true,
+    "lat": 28.6139,
+    "lon": 77.209,
     "factHi": "भारत की राष्ट्रीय राजधानी क्षेत्र (NCT); यमुना नदी के तट पर स्थित प्रमुख प्रशासनिक केंद्र।",
     "factEn": "National Capital Territory (NCT) of India, situated along the banks of the Yamuna River."
   },
@@ -1476,8 +1711,8 @@ const STATE_META = {
     ],
     "zone": "WEST_CENTRAL",
     "color": "#f43f5e",
-    "factHi": "क्षेत्रफल में भारत का सबसे बड़ा राज्य; थार मरुस्थल, अरावली पर्वत, खेतड़ी ताँबा व राणा प्रताप सागर यहीं हैं।",
-    "factEn": "India's largest state by area; Thar Desert, Aravalli Range, Khetri copper & Rana Pratap Sagar."
+    "factHi": "क्षेत्रफल में भारत का सबसे बड़ा राज्य; थार मरुस्थल, अरावली पर्वत, कर्क रेखा (बाँसवाड़ा-डूंगरपुर) व राणा प्रताप सागर यहीं हैं।",
+    "factEn": "India's largest state by area; Thar Desert, Aravalli Range, Tropic of Cancer & Rana Pratap Sagar."
   },
   "GJ": {
     "hi": "गुजरात",
@@ -1497,6 +1732,27 @@ const STATE_META = {
     "factHi": "सबसे लंबी तटरेखा वाला राज्य; कर्क रेखा यहाँ से गुजरती है तथा कांडला बंदरगाह व सरदार सरोवर बाँध यहीं हैं।",
     "factEn": "Longest coastline in India; Tropic of Cancer crosses here; Kandla Port & Sardar Sarovar Dam."
   },
+  "DN": {
+    "hi": "दादरा-नगर हवेली व दमन-दीव",
+    "en": "Dadra & Nagar Haveli and Daman & Diu",
+    "capHi": "दमन",
+    "capEn": "Daman",
+    "wrongHi": [
+      "सिलवासा",
+      "मुंबई"
+    ],
+    "wrongEn": [
+      "Silvassa",
+      "Mumbai"
+    ],
+    "zone": "WEST_CENTRAL",
+    "color": "#22d3ee",
+    "isUT": true,
+    "lat": 20.3974,
+    "lon": 72.8328,
+    "factHi": "पश्चिमी तट (अरब सागर) पर स्थित केंद्र शासित प्रदेश; 26 जनवरी 2020 को दोनों का विलय हुआ।",
+    "factEn": "Union Territory on the Arabian Sea coast; merged into a single UT on 26 January 2020."
+  },
   "MP": {
     "hi": "मध्य प्रदेश",
     "en": "Madhya Pradesh",
@@ -1512,7 +1768,7 @@ const STATE_META = {
     ],
     "zone": "WEST_CENTRAL",
     "color": "#fb923c",
-    "factHi": "भारत का हृदय स्थल; कर्क रेखा गुजरती है; नर्मदा नदी, पन्ना हीरा व बालाघाट ताँबा खदानें प्रसिद्ध हैं।",
+    "factHi": "भारत का हृदय स्थल; कर्क रेखा व मानक याम्योत्तर दोनों गुजरती हैं; नर्मदा नदी व पन्ना हीरा खदान प्रसिद्ध हैं।",
     "factEn": "Heart of India crossed by Tropic of Cancer; Narmada River, Panna diamonds & Balaghat copper."
   },
   "CG": {
@@ -1530,8 +1786,8 @@ const STATE_META = {
     ],
     "zone": "WEST_CENTRAL",
     "color": "#14b8a6",
-    "factHi": "धान का कटोरा; भिलाई इस्पात संयंत्र, बैलाडीला लौह-अयस्क खदान और कोरबा ताप विद्युत केंद्र यहीं हैं।",
-    "factEn": "Rice bowl of Central India; Bhilai Steel Plant, Bailadila iron ore & Korba power plant."
+    "factHi": "धान का कटोरा; कर्क रेखा व मानक याम्योत्तर दोनों गुजरती हैं; भिलाई इस्पात संयंत्र व बैलाडीला लौह-अयस्क खदान यहीं हैं।",
+    "factEn": "Rice bowl of Central India; Bhilai Steel Plant, Bailadila iron ore & Tropic of Cancer."
   },
   "MH": {
     "hi": "महाराष्ट्र",
@@ -1641,6 +1897,27 @@ const STATE_META = {
     "factHi": "मालाबार तट व सर्वाधिक साक्षरता; प्राकृतिक रबर, मसाले, कोच्चि बंदरगाह व दक्षिण भारत की सर्वोच्च चोटी अनाईमुडी।",
     "factEn": "Malabar Coast & highest literacy; natural rubber, spices, Kochi Port & Anamudi peak."
   },
+  "LD": {
+    "hi": "लक्षद्वीप (UT)",
+    "en": "Lakshadweep (UT)",
+    "capHi": "कवरत्ती",
+    "capEn": "Kavaratti",
+    "wrongHi": [
+      "पोर्ट ब्लेयर",
+      "कोच्चि"
+    ],
+    "wrongEn": [
+      "Port Blair",
+      "Kochi"
+    ],
+    "zone": "SOUTH",
+    "color": "#38bdf8",
+    "isUT": true,
+    "lat": 10.5667,
+    "lon": 72.6417,
+    "factHi": "अरब सागर में स्थित प्रवाल द्वीपों (Coral Islands) का समूह; क्षेत्रफल में भारत का सबसे छोटा केंद्र शासित प्रदेश।",
+    "factEn": "Group of coral islands in the Arabian Sea; India's smallest Union Territory by area."
+  },
   "TN": {
     "hi": "तमिलनाडु",
     "en": "Tamil Nadu",
@@ -1658,6 +1935,27 @@ const STATE_META = {
     "color": "#f97316",
     "factHi": "कोरोमंडल तट (शीतकालीन वर्षा); नेवेली लिग्नाइट कोयला, कलपक्कम परमाणु केंद्र व कन्याकुमारी (मुख्य भूमि का दक्षिणतम बिंदु)।",
     "factEn": "Coromandel Coast (winter rain); Neyveli lignite, Kalpakkam nuclear plant & Kanyakumari."
+  },
+  "PY": {
+    "hi": "पुदुचेरी (UT)",
+    "en": "Puducherry (UT)",
+    "capHi": "पुदुचेरी",
+    "capEn": "Puducherry",
+    "wrongHi": [
+      "चेन्नई",
+      "अमरावती"
+    ],
+    "wrongEn": [
+      "Chennai",
+      "Amaravati"
+    ],
+    "zone": "SOUTH",
+    "color": "#c084fc",
+    "isUT": true,
+    "lat": 11.9416,
+    "lon": 79.8083,
+    "factHi": "कोरोमंडल तट पर स्थित केंद्र शासित प्रदेश (पुदुचेरी, कराईकल, माहे व यनम चार जिलों में फैला)।",
+    "factEn": "Union Territory on the Coromandel Coast comprising Puducherry, Karaikal, Mahe and Yanam."
   },
   "BR": {
     "hi": "बिहार",
@@ -1730,6 +2028,27 @@ const STATE_META = {
     "color": "#38bdf8",
     "factHi": "हीराकुंड बाँध (महानदी), चिल्का झील (सबसे बड़ी खारे पानी की लैगून), राउरकेला इस्पात व पारादीप बंदरगाह।",
     "factEn": "Hirakud Dam (Mahanadi), Chilika Lake (largest brackish lagoon), Rourkela Steel & Paradip Port."
+  },
+  "AN": {
+    "hi": "अंडमान-निकोबार (UT)",
+    "en": "Andaman & Nicobar (UT)",
+    "capHi": "श्री विजयपुरम (पोर्ट ब्लेयर)",
+    "capEn": "Sri Vijaya Puram (Port Blair)",
+    "wrongHi": [
+      "कवरत्ती",
+      "पुदुचेरी"
+    ],
+    "wrongEn": [
+      "Kavaratti",
+      "Puducherry"
+    ],
+    "zone": "EAST",
+    "color": "#2dd4bf",
+    "isUT": true,
+    "lat": 11.6234,
+    "lon": 92.7265,
+    "factHi": "बंगाल की खाड़ी में स्थित द्वीप समूह; भारत का दक्षिणतम बिंदु 'इंदिरा पॉइंट' (ग्रेट निकोबार) व बैरन द्वीप सक्रिय ज्वालामुखी यहीं हैं।",
+    "factEn": "Island group in the Bay of Bengal; Indira Point (southernmost tip of India) and Barren Island volcano."
   },
   "SK": {
     "hi": "सिक्किम",
@@ -1876,6 +2195,261 @@ const STATE_META = {
     "factEn": "Surrounded on three sides by Bangladesh and crossed by the Tropic of Cancer."
   }
 };
+const BOARD_PINS = [
+  {
+    "id": "DAM_BHAKRA",
+    "cat": "dam",
+    "st": "HP",
+    "lat": 31.4106,
+    "lon": 76.4331,
+    "hi": "भाखड़ा-नांगल बाँध",
+    "en": "Bhakra-Nangal Dam",
+    "infoHi": "सतलुज नदी (हिमाचल प्रदेश-पंजाब सीमा) पर स्थित प्रमुख बहुउद्देशीय परियोजना।",
+    "infoEn": "Major multipurpose project on the Sutlej River (Himachal Pradesh–Punjab border)."
+  },
+  {
+    "id": "DAM_TEHRI",
+    "cat": "dam",
+    "st": "UK",
+    "lat": 30.3778,
+    "lon": 78.4806,
+    "hi": "टिहरी बाँध",
+    "en": "Tehri Dam",
+    "infoHi": "भागीरथी नदी (उत्तराखंड) पर स्थित भारत का सबसे ऊँचा बाँध।",
+    "infoEn": "India's tallest dam, built on the Bhagirathi River in Uttarakhand."
+  },
+  {
+    "id": "DAM_SALAL",
+    "cat": "dam",
+    "st": "JK",
+    "lat": 33.1333,
+    "lon": 74.8167,
+    "hi": "सलाल परियोजना",
+    "en": "Salal Dam",
+    "infoHi": "चिनाब नदी (जम्मू और कश्मीर) पर निर्मित प्रमुख जलविद्युत परियोजना।",
+    "infoEn": "Major hydroelectric project on the Chenab River in Jammu & Kashmir."
+  },
+  {
+    "id": "DAM_RANA",
+    "cat": "dam",
+    "st": "RJ",
+    "lat": 24.9183,
+    "lon": 75.5819,
+    "hi": "राणा प्रताप सागर बाँध",
+    "en": "Rana Pratap Sagar Dam",
+    "infoHi": "चंबल नदी (रावतभाटा, राजस्थान) पर निर्मित प्रमुख बाँध।",
+    "infoEn": "Major dam built on the Chambal River at Rawatbhata in Rajasthan."
+  },
+  {
+    "id": "DAM_SARDAR",
+    "cat": "dam",
+    "st": "GJ",
+    "lat": 21.8306,
+    "lon": 73.7492,
+    "hi": "सरदार सरोवर बाँध",
+    "en": "Sardar Sarovar Dam",
+    "infoHi": "नर्मदा नदी (गुजरात) पर स्थित विशाल बहुउद्देशीय परियोजना।",
+    "infoEn": "Major multipurpose dam on the Narmada River in Gujarat."
+  },
+  {
+    "id": "DAM_HIRAKUD",
+    "cat": "dam",
+    "st": "OD",
+    "lat": 21.57,
+    "lon": 83.87,
+    "hi": "हीराकुंड बाँध",
+    "en": "Hirakud Dam",
+    "infoHi": "महानदी (ओडिशा) पर स्थित विश्व के सबसे लंबे मिट्टी के बाँधों में से एक।",
+    "infoEn": "Built across the Mahanadi River in Odisha; one of the longest earthen dams."
+  },
+  {
+    "id": "DAM_NAGARJUNA",
+    "cat": "dam",
+    "st": "TG",
+    "lat": 16.575,
+    "lon": 79.3125,
+    "hi": "नागार्जुन सागर बाँध",
+    "en": "Nagarjuna Sagar Dam",
+    "infoHi": "कृष्णा नदी (तेलंगाना-आंध्र प्रदेश सीमा) पर स्थित प्रमुख सिंचाई व जलविद्युत बाँध।",
+    "infoEn": "Major dam on the Krishna River along the Telangana–Andhra Pradesh border."
+  },
+  {
+    "id": "DAM_TUNGABHADRA",
+    "cat": "dam",
+    "st": "KA",
+    "lat": 15.2636,
+    "lon": 76.3333,
+    "hi": "तुंगभद्रा बाँध",
+    "en": "Tungabhadra Dam",
+    "infoHi": "तुंगभद्रा नदी (कर्नाटक) पर स्थित प्रमुख परियोजना।",
+    "infoEn": "Major multipurpose dam on the Tungabhadra River in Karnataka."
+  },
+  {
+    "id": "PORT_KANDLA",
+    "cat": "port",
+    "st": "GJ",
+    "lat": 23.002,
+    "lon": 70.218,
+    "hi": "कांडला (दीनदयाल) बंदरगाह",
+    "en": "Kandla (Deendayal) Port",
+    "infoHi": "कच्छ की खाड़ी (गुजरात) में स्थित ज्वारीय बंदरगाह; स्वतंत्रता के बाद सबसे पहले विकसित।",
+    "infoEn": "Tidal port in the Gulf of Kutch (Gujarat); first port developed after Independence."
+  },
+  {
+    "id": "PORT_MUMBAI",
+    "cat": "port",
+    "st": "MH",
+    "lat": 18.94,
+    "lon": 72.84,
+    "hi": "मुंबई बंदरगाह",
+    "en": "Mumbai Port",
+    "infoHi": "महाराष्ट्र के पश्चिमी तट पर स्थित भारत का सबसे बड़ा प्राकृतिक बंदरगाह।",
+    "infoEn": "India's largest natural harbour on the western coast in Maharashtra."
+  },
+  {
+    "id": "PORT_MARMAGAO",
+    "cat": "port",
+    "st": "GA",
+    "lat": 15.41,
+    "lon": 73.8,
+    "hi": "मर्मगाओ बंदरगाह",
+    "en": "Marmagao Port",
+    "infoHi": "गोवा में स्थित प्रमुख लौह-अयस्क निर्यात बंदरगाह।",
+    "infoEn": "Premier iron-ore exporting sea port located in Goa."
+  },
+  {
+    "id": "PORT_KOCHI",
+    "cat": "port",
+    "st": "KL",
+    "lat": 9.9667,
+    "lon": 76.2667,
+    "hi": "कोच्चि बंदरगाह",
+    "en": "Kochi Port",
+    "infoHi": "केरल के मालाबार तट पर लैगून के मुहाने पर स्थित प्राकृतिक बंदरगाह।",
+    "infoEn": "Natural harbour at the entrance of a lagoon on Kerala's Malabar Coast."
+  },
+  {
+    "id": "PORT_TUTICORIN",
+    "cat": "port",
+    "st": "TN",
+    "lat": 8.7642,
+    "lon": 78.1348,
+    "hi": "तूतीकोरिन (वी.ओ. चिदंबरनार) पत्तन",
+    "en": "Tuticorin (V.O.C.) Port",
+    "infoHi": "तमिलनाडु के दक्षिण-पूर्वी छोर पर स्थित प्राकृतिक पत्तन।",
+    "infoEn": "Natural harbour at the southeastern tip of Tamil Nadu."
+  },
+  {
+    "id": "PORT_CHENNAI",
+    "cat": "port",
+    "st": "TN",
+    "lat": 13.0827,
+    "lon": 80.29,
+    "hi": "चेन्नई बंदरगाह",
+    "en": "Chennai Port",
+    "infoHi": "तमिलनाडु में स्थित भारत के सबसे पुराने कृत्रिम बंदरगाहों में से एक।",
+    "infoEn": "One of India's oldest artificial ports, located on the Tamil Nadu coast."
+  },
+  {
+    "id": "PORT_VIZAG",
+    "cat": "port",
+    "st": "AP",
+    "lat": 17.6868,
+    "lon": 83.28,
+    "hi": "विशाखापत्तनम बंदरगाह",
+    "en": "Visakhapatnam Port",
+    "infoHi": "आंध्र प्रदेश में स्थित भारत का सबसे गहरा स्थल-बद्ध व सुरक्षित बंदरगाह।",
+    "infoEn": "Deepest landlocked and well-protected port on the east coast in Andhra Pradesh."
+  },
+  {
+    "id": "PORT_PARADIP",
+    "cat": "port",
+    "st": "OD",
+    "lat": 20.265,
+    "lon": 86.67,
+    "hi": "पारादीप बंदरगाह",
+    "en": "Paradip Port",
+    "infoHi": "ओडिशा तट पर महानदी डेल्टा के निकट लौह-अयस्क निर्यात हेतु प्रमुख बंदरगाह।",
+    "infoEn": "Major iron-ore exporting port on the Odisha coast near the Mahanadi delta."
+  },
+  {
+    "id": "PORT_HALDIA",
+    "cat": "port",
+    "st": "WB",
+    "lat": 22.025,
+    "lon": 88.06,
+    "hi": "हल्दिया / कोलकाता बंदरगाह",
+    "en": "Haldia / Kolkata Port",
+    "infoHi": "पश्चिम बंगाल में हुगली नदी पर स्थित अंतःस्थलीय नदीय व सहायक बंदरगाह।",
+    "infoEn": "Inland riverine and subsidiary port system on the Hooghly in West Bengal."
+  },
+  {
+    "id": "PEAK_KANCHENJUNGA",
+    "cat": "peak",
+    "st": "SK",
+    "lat": 27.7025,
+    "lon": 88.1475,
+    "hi": "कंचनजंगा शिखर (8598 मी.)",
+    "en": "Kanchenjunga Peak (8,598 m)",
+    "infoHi": "सिक्किम में स्थित भारत की सर्वोच्च हिमालयी पर्वत चोटी (कक्षा 9 अध्याय 2)।",
+    "infoEn": "Highest Himalayan peak in India, located in Sikkim (Class 9 Ch.2)."
+  },
+  {
+    "id": "PEAK_ANAIMUDI",
+    "cat": "peak",
+    "st": "KL",
+    "lat": 10.1696,
+    "lon": 77.061,
+    "hi": "अनाईमुडी शिखर (2695 मी.)",
+    "en": "Anaimudi Peak (2,695 m)",
+    "infoHi": "केरल (अन्नामलाई पहाड़ियाँ) में स्थित प्रायद्वीपीय / दक्षिण भारत की सबसे ऊँची चोटी।",
+    "infoEn": "Highest peak of Peninsular / South India, located in the Anaimalai Hills of Kerala."
+  },
+  {
+    "id": "MIN_DIGBOI",
+    "cat": "peak",
+    "st": "AS",
+    "lat": 27.39,
+    "lon": 95.62,
+    "hi": "डिगबोई तेल क्षेत्र",
+    "en": "Digboi Oilfield",
+    "infoHi": "असम में स्थित भारत का सबसे पुराना पेट्रोलियम उत्पादक क्षेत्र।",
+    "infoEn": "India's oldest oil-producing field, located in Upper Assam."
+  },
+  {
+    "id": "MIN_JHARIA",
+    "cat": "peak",
+    "st": "JH",
+    "lat": 23.74,
+    "lon": 86.41,
+    "hi": "झरिया कोयला क्षेत्र",
+    "en": "Jharia Coalfield",
+    "infoHi": "झारखंड में स्थित भारत का प्रमुख कोकिंग कोयला उत्पादक क्षेत्र।",
+    "infoEn": "Major coking-coal producing region located in Jharkhand."
+  },
+  {
+    "id": "MIN_BHILAI",
+    "cat": "peak",
+    "st": "CG",
+    "lat": 21.1938,
+    "lon": 81.3509,
+    "hi": "भिलाई इस्पात संयंत्र",
+    "en": "Bhilai Steel Plant",
+    "infoHi": "छत्तीसगढ़ में स्थित भारत का प्रमुख सार्वजनिक क्षेत्र का लौह-इस्पात संयंत्र।",
+    "infoEn": "Major public-sector integrated iron and steel plant in Chhattisgarh."
+  },
+  {
+    "id": "MIN_TARAPUR",
+    "cat": "peak",
+    "st": "MH",
+    "lat": 19.83,
+    "lon": 72.66,
+    "hi": "तारापुर परमाणु ऊर्जा केंद्र",
+    "en": "Tarapur Nuclear Plant",
+    "infoHi": "महाराष्ट्र में स्थित भारत का प्रथम परमाणु विद्युत संयंत्र।",
+    "infoEn": "India's first commercial nuclear power station, located in Maharashtra."
+  }
+];
 
 function normalizeStateKey(rawName) {
   if (!rawName) return null;
@@ -1885,12 +2459,14 @@ function normalizeStateKey(rawName) {
     ladakh: 'LA',
     himachalpradesh: 'HP',
     punjab: 'PB',
+    chandigarh: 'CH',
     uttarakhand: 'UK', uttaranchal: 'UK',
     haryana: 'HR',
     delhi: 'DL', nctofdelhi: 'DL', newdelhi: 'DL',
     uttarpradesh: 'UP',
     rajasthan: 'RJ',
     gujarat: 'GJ',
+    dadraandnagarhaveli: 'DN', damananddiu: 'DN', dadraandnagarhavelianddamananddiu: 'DN', dnhdd: 'DN',
     madhyapradesh: 'MP',
     chhattisgarh: 'CG', chattisgarh: 'CG',
     maharashtra: 'MH',
@@ -1899,11 +2475,14 @@ function normalizeStateKey(rawName) {
     andhrapradesh: 'AP',
     karnataka: 'KA',
     kerala: 'KL',
+    lakshadweep: 'LD',
     tamilnadu: 'TN',
+    puducherry: 'PY', pondicherry: 'PY',
     bihar: 'BR',
     jharkhand: 'JH',
     westbengal: 'WB',
     odisha: 'OD', orissa: 'OD',
+    andamanandnicobar: 'AN', andamanandnicobarislands: 'AN', andamannicobar: 'AN',
     sikkim: 'SK',
     assam: 'AS',
     arunachalpradesh: 'AR', arunanchalpradesh: 'AR',
@@ -1916,12 +2495,58 @@ function normalizeStateKey(rawName) {
   return map[n] || null;
 }
 
-/* ================= 6. GEOJSON TO SVG PROJECTOR (+ TROPIC & IST LINES) ================= */
+/* ================= 6. GEOJSON PROJECTOR + MULTI-FEATURE MERGE + CAMERA ZOOM/PAN ================= */
 let STATES_DATA = [];
+let PROJECTED_PINS = [];
 let EXTRA_BG_PATHS = [];
-let FULL_VIEWBOX = '0 0 600 660';
+let FULL_VIEWBOX_OBJ = { x: 0, y: 0, w: 600, h: 660 };
 let projectFn = null;
 let GEO_LINES = { tropicY: null, tropicX1: 20, tropicX2: 580, istX: null, istY1: 20, istY2: 640 };
+
+// Interactive Camera State
+let baseVB = { x: 0, y: 0, w: 600, h: 660 };
+let zoomLevel = 1.0;
+let panOffset = { dx: 0, dy: 0 };
+
+function applyCameraViewBox() {
+  const w = baseVB.w / zoomLevel;
+  const h = baseVB.h / zoomLevel;
+  const maxDx = (baseVB.w - w) / 2 + 25;
+  const maxDy = (baseVB.h - h) / 2 + 25;
+  panOffset.dx = Math.max(-maxDx, Math.min(maxDx, panOffset.dx));
+  panOffset.dy = Math.max(-maxDy, Math.min(maxDy, panOffset.dy));
+
+  const x = baseVB.x + (baseVB.w - w) / 2 + panOffset.dx;
+  const y = baseVB.y + (baseVB.h - h) / 2 + panOffset.dy;
+  svgEl.setAttribute('viewBox', `${x.toFixed(1)} ${y.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}`);
+  document.getElementById('zoomLevelText').textContent = `${zoomLevel.toFixed(1)}x`;
+}
+
+function zoomIn() {
+  zoomLevel = Math.min(4.0, +(zoomLevel + 0.5).toFixed(2));
+  applyCameraViewBox();
+}
+
+function zoomOut() {
+  zoomLevel = Math.max(1.0, +(zoomLevel - 0.5).toFixed(2));
+  if (zoomLevel <= 1.02) { zoomLevel = 1.0; panOffset = { dx: 0, dy: 0 }; }
+  applyCameraViewBox();
+}
+
+function resetZoom() {
+  zoomLevel = 1.0;
+  panOffset = { dx: 0, dy: 0 };
+  applyCameraViewBox();
+}
+
+function focusOnCoords(cx, cy, targetZoom = 2.35) {
+  zoomLevel = Math.max(zoomLevel, targetZoom);
+  const baseCenterX = baseVB.x + baseVB.w / 2;
+  const baseCenterY = baseVB.y + baseVB.h / 2;
+  panOffset.dx = cx - baseCenterX;
+  panOffset.dy = cy - baseCenterY;
+  applyCameraViewBox();
+}
 
 function processGeoJSON(geojson, sourceLabel) {
   const features = geojson.features || [];
@@ -1949,7 +2574,7 @@ function processGeoJSON(geojson, sourceLabel) {
   const cosLat = Math.cos(((minLat + maxLat) / 2) * Math.PI / 180);
   const geoW = (maxLon - minLon) * cosLat;
   const geoH = (maxLat - minLat);
-  const canvasW = 580, canvasH = 630, pad = 18;
+  const canvasW = 580, canvasH = 630, pad = 16;
   const scale = Math.min((canvasW - pad * 2) / geoW, (canvasH - pad * 2) / geoH);
   const offsetX = (600 - geoW * scale) / 2;
   const offsetY = (660 - geoH * scale) / 2;
@@ -1959,7 +2584,7 @@ function processGeoJSON(geojson, sourceLabel) {
     offsetY + (maxLat - lat) * scale
   ];
 
-  // Exact Class 9 Geography Reference Lines: Tropic of Cancer (23.5°N) & IST Meridian (82.5°E)
+  // Tropic of Cancer (23.5°N) & IST Meridian (82.5°E)
   const [tx1, ty] = projectFn(minLon - 0.5, 23.5);
   const [tx2] = projectFn(maxLon + 0.5, 23.5);
   const [ix, iy1] = projectFn(82.5, maxLat + 0.5);
@@ -2034,8 +2659,7 @@ function processGeoJSON(geojson, sourceLabel) {
     }
     return {
       d: dParts.join(' '),
-      cx: bestCx,
-      cy: bestCy,
+      cx: bestCx, cy: bestCy,
       bestArea: Math.max(0, bestArea),
       bbox: fullBbox,
       mainBbox: bestRingBbox || fullBbox
@@ -2065,14 +2689,9 @@ function processGeoJSON(geojson, sourceLabel) {
         }
       } else {
         parsedMap.set(key, {
-          id: key,
-          ...STATE_META[key],
-          d: geom.d,
-          cx: geom.cx,
-          cy: geom.cy,
-          bestArea: geom.bestArea,
-          bbox: geom.bbox,
-          mainBbox: geom.mainBbox
+          id: key, ...STATE_META[key],
+          d: geom.d, cx: geom.cx, cy: geom.cy,
+          bestArea: geom.bestArea, bbox: geom.bbox, mainBbox: geom.mainBbox
         });
       }
     } else {
@@ -2080,23 +2699,32 @@ function processGeoJSON(geojson, sourceLabel) {
     }
   });
 
-  // Ensure New Delhi (NCT) is always present and cleanly clickable even if omitted in a GeoJSON
-  if (!parsedMap.has('DL')) {
-    const [dx, dy] = projectFn(77.2090, 28.6139);
-    const r = 6.5;
-    const dlPath = `M${(dx-r).toFixed(1)},${dy.toFixed(1)} a${r},${r} 0 1,0 ${(r*2).toFixed(1)},0 a${r},${r} 0 1,0 -${(r*2).toFixed(1)},0 Z`;
-    const dlBox = { x: dx - r, y: dy - r, w: r * 2, h: r * 2 };
-    parsedMap.set('DL', {
-      id: 'DL', ...STATE_META.DL,
-      d: dlPath, cx: dx, cy: dy, bestArea: Math.PI * r * r,
-      bbox: dlBox, mainBbox: dlBox,
-      isPin: true
-    });
-  } else {
-    parsedMap.get('DL').isPin = true;
-  }
+  // Ensure all 8 UTs (including CH, DL, DN, LD, PY, AN) have a crisp tappable pin/badge even if tiny/missing in GeoJSON
+  Object.keys(STATE_META).forEach(k => {
+    const meta = STATE_META[k];
+    if (meta.lat && meta.lon) {
+      const [ux, uy] = projectFn(meta.lon, meta.lat);
+      if (!parsedMap.has(k)) {
+        const r = 6.2;
+        const uPath = `M${(ux-r).toFixed(1)},${uy.toFixed(1)} a${r},${r} 0 1,0 ${(r*2).toFixed(1)},0 a${r},${r} 0 1,0 -${(r*2).toFixed(1)},0 Z`;
+        const uBox = { x: ux - r, y: uy - r, w: r * 2, h: r * 2 };
+        parsedMap.set(k, {
+          id: k, ...meta,
+          d: uPath, cx: ux, cy: uy, bestArea: Math.PI * r * r,
+          bbox: uBox, mainBbox: uBox, isPin: true
+        });
+      } else {
+        const existing = parsedMap.get(k);
+        existing.isPin = true;
+        if (existing.bestArea < 35) {
+          existing.cx = ux;
+          existing.cy = uy;
+        }
+      }
+    }
+  });
 
-  // If GeoJSON merges J&K + Ladakh, update display cleanly
+  // Handle pre-2019 merged J&K GeoJSON cleanly if LA is missing
   if (!parsedMap.has('LA') && parsedMap.has('JK')) {
     const jk = parsedMap.get('JK');
     jk.hi = 'जम्मू-कश्मीर / लद्दाख';
@@ -2106,12 +2734,19 @@ function processGeoJSON(geojson, sourceLabel) {
   }
 
   STATES_DATA = Array.from(parsedMap.values());
-  FULL_VIEWBOX = computeZoneViewBox(STATES_DATA, 18);
+  FULL_VIEWBOX_OBJ = computeZoneBoxObj(STATES_DATA, 18);
+
+  // Project Class 9-10 Board Map Pins
+  PROJECTED_PINS = BOARD_PINS.map(pin => {
+    const [px, py] = projectFn(pin.lon, pin.lat);
+    return { ...pin, x: px, y: py, done: false };
+  });
+
   document.getElementById('mapSourceTag').textContent = sourceLabel;
   return STATES_DATA.length;
 }
 
-function computeZoneViewBox(list, pad = 22) {
+function computeZoneBoxObj(list, pad = 22) {
   let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
   list.forEach(s => {
     if (s.bbox.x < minX) minX = s.bbox.x;
@@ -2119,8 +2754,8 @@ function computeZoneViewBox(list, pad = 22) {
     if (s.bbox.x + s.bbox.w > maxX) maxX = s.bbox.x + s.bbox.w;
     if (s.bbox.y + s.bbox.h > maxY) maxY = s.bbox.y + s.bbox.h;
   });
-  if (!isFinite(minX)) return '0 0 600 660';
-  return `${(minX - pad).toFixed(1)} ${(minY - pad).toFixed(1)} ${(maxX - minX + pad * 2).toFixed(1)} ${(maxY - minY + pad * 2).toFixed(1)}`;
+  if (!isFinite(minX)) return { x: 0, y: 0, w: 600, h: 660 };
+  return { x: minX - pad, y: minY - pad, w: (maxX - minX) + pad * 2, h: (maxY - minY) + pad * 2 };
 }
 
 async function loadRealIndiaGeoJSON() {
@@ -2149,8 +2784,8 @@ async function loadRealIndiaGeoJSON() {
       const count = processGeoJSON(json, src.label);
       if (count >= 25) {
         statusEl.textContent = lang === 'hi'
-          ? `✅ असली भारत एटलस लोड हो गया (${count} राज्य/UT तैयार)!`
-          : `✅ Real India Atlas Loaded (${count} States/UTs ready)!`;
+          ? `✅ असली भारत एटलस लोड हो गया (${count} राज्य व केंद्र शासित प्रदेश)!`
+          : `✅ Real India Atlas Loaded (${count} States & UTs ready)!`;
         statusEl.style.color = '#86efac';
         startBtn.disabled = false;
         startBtn.textContent = lang === 'hi' ? '🚀 अभ्यास शुरू करें' : '🚀 Start Learning';
@@ -2168,39 +2803,58 @@ async function loadRealIndiaGeoJSON() {
   startBtn.onclick = () => location.reload();
 }
 
-/* ================= 7. GAME MODES, STATE & SESSION TRACKING ================= */
-let activeMode = 'PUZZLE'; // 'EXPLORE' | 'PUZZLE' | 'QUIZ'
+/* ================= 7. MODES, STATE & SESSION TRACKING ================= */
+let activeMode = 'PUZZLE'; // 'EXPLORE' | 'PUZZLE' | 'QUIZ' | 'MAPWORK'
 let activeZone = 'NORTH';
 let activeStates = [];
 let askCapitals = true;
-let showGeoLines = true;
+
+// Explore mode helpers
+let activeGeoLine = 'NONE'; // 'NONE' | 'TROPIC' | 'IST'
+let labelDisplayMode = 0;   // 0: State + Capital, 1: State Only, 2: Blank Map
+
+// MapWork mode helpers
+let mapWorkSub = 'LEARN';   // 'LEARN' | 'TEST'
+let mapWorkCat = 'all';     // 'all' | 'dam' | 'port' | 'peak'
+let activePins = [];
+let mwTestIdx = 0;
+let selectedPinId = null;
+
+// Tray filter/sort
+let traySearchQuery = '';
+let traySortAlpha = false;
 
 let isPeekMode = false;
 let peekTimer = null;
 let peekCount = 7;
 
-let selectedPieceId = null; // For Tap-to-Place
-let hintStateId = null;     // Gently pulsing state border
+let selectedPieceId = null;
+let hintStateId = null;
 let selectedExploreId = null;
 
-// Per-Zone Session Analytics for Report Card
+// Analytics & Combo
 let sessionAttempts = 0;
 let sessionCorrect = 0;
 let sessionStars = 0;
+let currentStreak = 0;
+let bestStreak = 0;
 let missCountByState = {};
 let hintedStateNames = new Set();
 
-// Reverse Board Quiz State
+// Reverse Board Quiz
 let quizQueue = [];
 let quizIdx = 0;
 let quizMissesCurrent = 0;
 
-// Drag & Touch State (Mobile-scroll friendly!)
+// Drag & Pan State
 let draggingState = null;
 let pendingTouch = null;
 let isTouchDrag = false;
+let mapPanState = null;
+let pinchState = null;
 
 const svgEl = document.getElementById('indiaSvg');
+const mapContainerEl = document.getElementById('mapContainer');
 const bottomEl = document.getElementById('bottomPanel');
 const ghostEl = document.getElementById('dragGhost');
 
@@ -2221,13 +2875,32 @@ function updateAllUIText() {
   document.getElementById('modeExploreBtn').textContent = t.modeExplore;
   document.getElementById('modePuzzleBtn').textContent = t.modePuzzle;
   document.getElementById('modeQuizBtn').textContent = t.modeQuiz;
+  document.getElementById('modeMapWorkBtn').textContent = t.modeMapWork;
 
-  document.getElementById('linesToggleBtn').textContent = t.linesBtn;
-  document.getElementById('linesToggleBtn').classList.toggle('active', showGeoLines);
+  document.getElementById('tropicBtn').textContent = lang === 'hi' ? '🧭 कर्क रेखा (8 राज्य)' : '🧭 Tropic of Cancer (8)';
+  document.getElementById('istBtn').textContent = lang === 'hi' ? '🧭 मानक याम्योत्तर (5)' : '🧭 Std. Meridian (5)';
+  document.getElementById('tropicBtn').classList.toggle('active', activeGeoLine === 'TROPIC');
+  document.getElementById('istBtn').classList.toggle('active', activeGeoLine === 'IST');
+
+  document.getElementById('labelModeBtn').textContent = t.labelModes[labelDisplayMode];
   document.getElementById('peekBtn').textContent = t.peekBtn;
   document.getElementById('hintBtn').textContent = t.hintBtn;
   document.getElementById('capToggleBtn').textContent = askCapitals ? t.capOn : t.capOff;
   document.getElementById('capToggleBtn').classList.toggle('active', askCapitals);
+
+  document.getElementById('mwLearnBtn').textContent = lang === 'hi' ? '👁️ पिन देखें' : '👁️ Learn Pins';
+  document.getElementById('mwTestBtn').textContent = lang === 'hi' ? '🎯 मैप टेस्ट' : '🎯 Map Test';
+  document.getElementById('mwLearnBtn').classList.toggle('active', mapWorkSub === 'LEARN');
+  document.getElementById('mwTestBtn').classList.toggle('active', mapWorkSub === 'TEST');
+
+  document.getElementById('mwCatAll').textContent = lang === 'hi' ? 'सभी (23)' : 'All (23)';
+  document.getElementById('mwCatDam').textContent = lang === 'hi' ? '💧 बाँध' : '💧 Dams';
+  document.getElementById('mwCatPort').textContent = lang === 'hi' ? '⚓ बंदरगाह' : '⚓ Ports';
+  document.getElementById('mwCatPeak').textContent = lang === 'hi' ? '⛰️ चोटियाँ/खनिज' : '⛰️ Peaks/Minerals';
+  document.getElementById('mwCatAll').classList.toggle('active', mapWorkCat === 'all');
+  document.getElementById('mwCatDam').classList.toggle('active', mapWorkCat === 'dam');
+  document.getElementById('mwCatPort').classList.toggle('active', mapWorkCat === 'port');
+  document.getElementById('mwCatPeak').classList.toggle('active', mapWorkCat === 'peak');
 
   ZONE_ORDER.forEach(z => {
     const btn = document.getElementById('z' + z);
@@ -2238,18 +2911,36 @@ function updateAllUIText() {
     }
   });
 
-  // Show/hide mode-specific mini tools
-  document.getElementById('linesToggleBtn').style.display = activeMode === 'EXPLORE' ? 'inline-flex' : 'none';
-  document.getElementById('peekBtn').style.display = activeMode === 'PUZZLE' ? 'inline-flex' : 'none';
-  document.getElementById('capToggleBtn').style.display = activeMode === 'PUZZLE' ? 'inline-flex' : 'none';
-  document.getElementById('hintBtn').style.display = (activeMode === 'PUZZLE' || activeMode === 'QUIZ') ? 'inline-flex' : 'none';
+  // Show/hide mode-specific toolbars
+  const isExp = activeMode === 'EXPLORE';
+  const isPuz = activeMode === 'PUZZLE';
+  const isQiz = activeMode === 'QUIZ';
+  const isMW = activeMode === 'MAPWORK';
 
-  document.getElementById('modeExploreBtn').classList.toggle('active', activeMode === 'EXPLORE');
-  document.getElementById('modePuzzleBtn').classList.toggle('active', activeMode === 'PUZZLE');
-  document.getElementById('modeQuizBtn').classList.toggle('active', activeMode === 'QUIZ');
+  document.getElementById('tropicBtn').style.display = isExp ? 'inline-flex' : 'none';
+  document.getElementById('istBtn').style.display = isExp ? 'inline-flex' : 'none';
+  document.getElementById('labelModeBtn').style.display = isExp ? 'inline-flex' : 'none';
 
-  // Report modal labels
+  document.getElementById('peekBtn').style.display = isPuz ? 'inline-flex' : 'none';
+  document.getElementById('capToggleBtn').style.display = isPuz ? 'inline-flex' : 'none';
+  document.getElementById('hintBtn').style.display = (isPuz || isQiz || (isMW && mapWorkSub === 'TEST')) ? 'inline-flex' : 'none';
+
+  document.getElementById('mwLearnBtn').style.display = isMW ? 'inline-flex' : 'none';
+  document.getElementById('mwTestBtn').style.display = isMW ? 'inline-flex' : 'none';
+  document.getElementById('mwCatAll').style.display = isMW ? 'inline-flex' : 'none';
+  document.getElementById('mwCatDam').style.display = isMW ? 'inline-flex' : 'none';
+  document.getElementById('mwCatPort').style.display = isMW ? 'inline-flex' : 'none';
+  document.getElementById('mwCatPeak').style.display = isMW ? 'inline-flex' : 'none';
+
+  document.getElementById('zonesBar').style.display = isMW ? 'none' : 'flex';
+
+  document.getElementById('modeExploreBtn').classList.toggle('active', isExp);
+  document.getElementById('modePuzzleBtn').classList.toggle('active', isPuz);
+  document.getElementById('modeQuizBtn').classList.toggle('active', isQiz);
+  document.getElementById('modeMapWorkBtn').classList.toggle('active', isMW);
+
   document.getElementById('repAccLbl').textContent = t.repAccLbl;
+  document.getElementById('repComboLbl').textContent = t.repComboLbl;
   document.getElementById('repStarsLbl').textContent = t.repStarsLbl;
   document.getElementById('repTotalLbl').textContent = t.repTotalLbl;
   document.getElementById('repReplayBtn').textContent = t.repReplay;
@@ -2267,6 +2958,7 @@ function toggleLang() {
   if (activeMode === 'EXPLORE') setBanner(UI_TEXT[lang].exploreReady);
   else if (activeMode === 'PUZZLE' && !isPeekMode) setBanner(UI_TEXT[lang].puzzleReady);
   else if (activeMode === 'QUIZ') updateQuizBanner();
+  else if (activeMode === 'MAPWORK') updateMapWorkBanner();
 }
 
 function toggleMute() {
@@ -2281,8 +2973,28 @@ function toggleCapitalQuiz() {
   updateAllUIText();
 }
 
-function toggleGeoLines() {
-  showGeoLines = !showGeoLines;
+function toggleLineMode(lineType) {
+  activeGeoLine = (activeGeoLine === lineType) ? 'NONE' : lineType;
+  updateAllUIText();
+  renderMap();
+  renderBottomPanel();
+  if (activeGeoLine === 'TROPIC') {
+    speakText(
+      'कर्क रेखा भारत के 8 राज्यों से गुजरती है: गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा और मिज़ोरम।',
+      'The Tropic of Cancer passes through 8 Indian states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram.'
+    );
+  } else if (activeGeoLine === 'IST') {
+    speakText(
+      'भारत की मानक याम्योत्तर रेखा 82 डिग्री 30 मिनट पूर्व 5 राज्यों से गुजरती है: उत्तर प्रदेश, मध्य प्रदेश, छत्तीसगढ़, ओडिशा और आंध्र प्रदेश।',
+      'India Standard Meridian 82°30 East passes through 5 states: Uttar Pradesh, Madhya Pradesh, Chhattisgarh, Odisha, and Andhra Pradesh.'
+    );
+  } else {
+    setBanner(UI_TEXT[lang].exploreReady);
+  }
+}
+
+function cycleLabelMode() {
+  labelDisplayMode = (labelDisplayMode + 1) % 3;
   updateAllUIText();
   renderMap();
 }
@@ -2293,7 +3005,11 @@ function setMode(mode) {
   stopSpeech();
   activeMode = mode;
   updateAllUIText();
-  loadZone(activeZone);
+  if (mode === 'MAPWORK') {
+    loadMapWork();
+  } else {
+    loadZone(activeZone);
+  }
 }
 
 function loadZone(zone) {
@@ -2306,9 +3022,12 @@ function loadZone(zone) {
   selectedPieceId = null;
   hintStateId = null;
   selectedExploreId = null;
+  traySearchQuery = '';
   sessionAttempts = 0;
   sessionCorrect = 0;
   sessionStars = 0;
+  resetStreak();
+  bestStreak = 0;
   missCountByState = {};
   hintedStateNames.clear();
 
@@ -2319,15 +3038,14 @@ function loadZone(zone) {
   activeStates = list.map(s => ({ ...s, placed: false, capDone: false, quizDone: false }))
                      .sort(() => Math.random() - 0.5);
 
-  const vb = zone === 'ALL' ? FULL_VIEWBOX : computeZoneViewBox(list, 24);
-  svgEl.setAttribute('viewBox', vb);
-
+  baseVB = zone === 'ALL' ? { ...FULL_VIEWBOX_OBJ } : computeZoneBoxObj(list, 24);
+  resetZoom();
   updateAllUIText();
 
   if (activeMode === 'EXPLORE') {
     isPeekMode = false;
     selectedExploreId = list[0] ? list[0].id : null;
-    updateProgressPill();
+    updateProgressUI();
     renderMap();
     renderBottomPanel();
     setBanner(UI_TEXT[lang].exploreReady);
@@ -2337,17 +3055,17 @@ function loadZone(zone) {
   if (activeMode === 'QUIZ') {
     isPeekMode = false;
     buildReverseQuizQueue(list);
-    updateProgressPill();
+    updateProgressUI();
     renderMap();
     renderBottomPanel();
     updateQuizBanner();
     return;
   }
 
-  // PUZZLE MODE: 7-second memorize peek with instant Skip option
+  // PUZZLE MODE
   isPeekMode = true;
-  peekCount = 7;
-  updateProgressPill();
+  peekCount = 6;
+  updateProgressUI();
   renderMap();
   renderBottomPanel();
   const nm = studentName || (lang === 'hi' ? 'दोस्त' : 'Friend');
@@ -2385,7 +3103,7 @@ function triggerPeek() {
     isPeekMode = false;
     renderMap();
     setBanner(UI_TEXT[lang].puzzleReady);
-  }, 3200);
+  }, 3000);
 }
 
 function triggerHint() {
@@ -2399,37 +3117,114 @@ function triggerHint() {
     hintStateId = target.id;
     hintedStateNames.add(lang === 'hi' ? target.hi : target.en);
     playSound('pop');
+    focusOnCoords(target.cx, target.cy, 2.3);
     renderMap();
     renderBottomPanel();
-    speakText(`हिंट: चमकती हुई सीमा पर "${target.hi}" को रखें!`, `Hint: Place ${target.en} on the glowing outline!`);
+    speakText(`हिंट: ज़ूम की गई चमकती सीमा पर "${target.hi}" को रखें!`, `Hint: Place ${target.en} on the zoomed glowing outline!`);
   } else if (activeMode === 'QUIZ') {
     const q = quizQueue[quizIdx];
     if (!q) return;
     hintStateId = q.st.id;
     hintedStateNames.add(lang === 'hi' ? q.st.hi : q.st.en);
     playSound('pop');
+    focusOnCoords(q.st.cx, q.st.cy, 2.3);
     renderMap();
-    speakText('हिंट: नक्शे पर चमकती हुई सीमा वाले राज्य पर टैप करें!', 'Hint: Tap the glowing state on the map!');
+    speakText('हिंट: ज़ूम किए गए चमकते राज्य पर टैप करें!', 'Hint: Tap the zoomed glowing state on the map!');
+  } else if (activeMode === 'MAPWORK' && mapWorkSub === 'TEST') {
+    const pin = activePins[mwTestIdx];
+    if (!pin) return;
+    hintStateId = pin.st;
+    hintedStateNames.add(lang === 'hi' ? pin.hi : pin.en);
+    playSound('pop');
+    focusOnCoords(pin.x, pin.y, 2.4);
+    renderMap();
+    speakText(`हिंट: ज़ूम किए गए राज्य में "${pin.hi}" का स्थान देखें!`, `Hint: Locate ${pin.en} inside the zoomed state!`);
   }
 }
 
-function updateProgressPill() {
+function updateProgressUI() {
   const pill = document.getElementById('zoneProgressPill');
+  const bar = document.getElementById('zoneProgressBar');
+  let pct = 0;
+
   if (activeMode === 'EXPLORE') {
     pill.textContent = `📖 ${UI_TEXT[lang].zones[activeZone]} (${activeStates.length})`;
+    pct = 100;
   } else if (activeMode === 'PUZZLE') {
     const done = activeStates.filter(s => s.placed).length;
     pill.textContent = `🧩 ${done} / ${activeStates.length}`;
-  } else {
+    pct = activeStates.length ? (done / activeStates.length) * 100 : 0;
+  } else if (activeMode === 'QUIZ') {
     pill.textContent = `🏆 ${Math.min(quizIdx, quizQueue.length)} / ${quizQueue.length}`;
+    pct = quizQueue.length ? (quizIdx / quizQueue.length) * 100 : 0;
+  } else {
+    const total = activePins.length;
+    const done = mapWorkSub === 'LEARN' ? total : mwTestIdx;
+    pill.textContent = `📍 ${done} / ${total}`;
+    pct = total ? (done / total) * 100 : 0;
+  }
+  bar.style.width = `${Math.min(100, Math.round(pct))}%`;
+}
+
+/* ================= 8. BOARD MAP WORK MODE (DAMS, PORTS, PEAKS) ================= */
+function setMapWorkSub(sub) {
+  mapWorkSub = sub;
+  updateAllUIText();
+  loadMapWork();
+}
+
+function setMapWorkCat(cat) {
+  mapWorkCat = cat;
+  updateAllUIText();
+  loadMapWork();
+}
+
+function loadMapWork() {
+  if (peekTimer) { clearInterval(peekTimer); peekTimer = null; }
+  isPeekMode = false;
+  hintStateId = null;
+  sessionAttempts = 0;
+  sessionCorrect = 0;
+  sessionStars = 0;
+  resetStreak();
+  bestStreak = 0;
+  hintedStateNames.clear();
+
+  baseVB = { ...FULL_VIEWBOX_OBJ };
+  resetZoom();
+
+  activeStates = STATES_DATA.map(s => ({ ...s, placed: true, capDone: false, quizDone: false }));
+  const filtered = PROJECTED_PINS.filter(p => mapWorkCat === 'all' || p.cat === mapWorkCat);
+  activePins = filtered.map(p => ({ ...p, done: false })).sort(() => Math.random() - 0.5);
+  mwTestIdx = 0;
+  selectedPinId = activePins[0] ? activePins[0].id : null;
+
+  updateAllUIText();
+  updateProgressUI();
+  renderMap();
+  renderBottomPanel();
+  updateMapWorkBanner();
+}
+
+function updateMapWorkBanner() {
+  if (mapWorkSub === 'LEARN') {
+    setBanner(lang === 'hi'
+      ? '📍 किसी भी पिन पर टैप करें और उसका राज्य, नदी/तट व बोर्ड तथ्य जानें!'
+      : '📍 Tap any pin on the map to view its state, river/coast & board fact!');
+  } else {
+    const pin = activePins[mwTestIdx];
+    if (!pin) return;
+    setBanner(lang === 'hi'
+      ? `🎯 नक्शे पर चिह्नित करें: "${pin.hi}"`
+      : `🎯 Locate on the map: "${pin.en}"`);
   }
 }
 
-/* ================= 8. SVG MAP RENDERING & CLICK INTERACTIONS ================= */
+/* ================= 9. SVG MAP RENDERING & INTERACTIONS ================= */
 function renderMap() {
   svgEl.innerHTML = '';
 
-  // Subtle background UTs / islands
+  // Subtle background islands/paths
   EXTRA_BG_PATHS.forEach(dStr => {
     const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     p.setAttribute('d', dStr);
@@ -2450,10 +3245,21 @@ function renderMap() {
       path.setAttribute('fill', 'rgba(255,255,255,0.06)');
       path.setAttribute('stroke', 'rgba(255,255,255,0.2)');
       path.setAttribute('stroke-width', '0.7');
+    } else if (activeMode === 'MAPWORK') {
+      path.setAttribute('fill', 'rgba(30, 58, 138, 0.45)');
+      path.setAttribute('stroke', 'rgba(148, 163, 184, 0.5)');
+      path.setAttribute('stroke-width', '0.85');
+      if (hintStateId === st.id) cls += ' hint-pulse';
     } else if (activeMode === 'EXPLORE') {
+      const isLineMatch =
+        (activeGeoLine === 'TROPIC' && TROPIC_STATES.includes(st.id)) ||
+        (activeGeoLine === 'IST' && IST_STATES.includes(st.id));
+
       path.setAttribute('fill', st.color);
+      path.setAttribute('fill-opacity', activeGeoLine !== 'NONE' && !isLineMatch ? '0.35' : '1');
       path.setAttribute('stroke', '#ffffff');
       path.setAttribute('stroke-width', activeZone === 'ALL' ? '0.9' : '1.25');
+      if (isLineMatch) cls += ' line-highlight';
       if (selectedExploreId === st.id) cls += ' selected-explore';
     } else if (activeMode === 'QUIZ') {
       if (inZone.quizDone) {
@@ -2492,12 +3298,12 @@ function renderMap() {
     }
     svgEl.appendChild(path);
 
-    // Extra visible clickable circle for New Delhi (NCT) so small polygon is always easy to tap on phones
-    if (inZone && st.id === 'DL') {
+    // Crisp clickable badge for all small Union Territories (CH, DL, DN, LD, PY, AN)
+    if (inZone && st.isPin) {
       const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
       dot.setAttribute('cx', st.cx);
       dot.setAttribute('cy', st.cy);
-      dot.setAttribute('r', activeZone === 'ALL' ? '4.5' : '6');
+      dot.setAttribute('r', activeZone === 'ALL' ? '4.8' : '6');
       const isDone = (activeMode === 'PUZZLE' && inZone.placed) || (activeMode === 'QUIZ' && inZone.quizDone);
       dot.setAttribute('fill', (activeMode === 'EXPLORE' || isPeekMode) ? '#ef4444' : (isDone ? '#22c55e' : '#f97316'));
       dot.setAttribute('stroke', '#fde047');
@@ -2509,77 +3315,123 @@ function renderMap() {
     }
   });
 
-  // Class 9 Geography Reference Lines (Tropic of Cancer & Standard Meridian) in Explore Mode
-  if (activeMode === 'EXPLORE' && showGeoLines && GEO_LINES.tropicY !== null) {
-    const tLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    tLine.setAttribute('x1', GEO_LINES.tropicX1);
-    tLine.setAttribute('y1', GEO_LINES.tropicY);
-    tLine.setAttribute('x2', GEO_LINES.tropicX2);
-    tLine.setAttribute('y2', GEO_LINES.tropicY);
-    tLine.setAttribute('stroke', '#fde047');
-    tLine.setAttribute('stroke-width', '1.35');
-    tLine.setAttribute('stroke-dasharray', '5,3');
-    tLine.setAttribute('opacity', '0.88');
-    svgEl.appendChild(tLine);
+  // Tropic of Cancer & Standard Meridian Lines in Explore Mode
+  if (activeMode === 'EXPLORE' && activeGeoLine !== 'NONE' && GEO_LINES.tropicY !== null) {
+    if (activeGeoLine === 'TROPIC') {
+      const tLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      tLine.setAttribute('x1', GEO_LINES.tropicX1);
+      tLine.setAttribute('y1', GEO_LINES.tropicY);
+      tLine.setAttribute('x2', GEO_LINES.tropicX2);
+      tLine.setAttribute('y2', GEO_LINES.tropicY);
+      tLine.setAttribute('stroke', '#fde047');
+      tLine.setAttribute('stroke-width', '1.6');
+      tLine.setAttribute('stroke-dasharray', '5,3');
+      svgEl.appendChild(tLine);
 
-    const tLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    tLbl.setAttribute('x', GEO_LINES.tropicX1 + 8);
-    tLbl.setAttribute('y', GEO_LINES.tropicY - 4);
-    tLbl.setAttribute('class', 'geo-line-label');
-    tLbl.setAttribute('font-size', activeZone === 'ALL' ? '7.5' : '6.5');
-    tLbl.textContent = UI_TEXT[lang].tropicLabel;
-    svgEl.appendChild(tLbl);
+      const tLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      tLbl.setAttribute('x', GEO_LINES.tropicX1 + 10);
+      tLbl.setAttribute('y', GEO_LINES.tropicY - 5);
+      tLbl.setAttribute('class', 'geo-line-label');
+      tLbl.setAttribute('font-size', '7.8');
+      tLbl.textContent = UI_TEXT[lang].tropicLabel;
+      svgEl.appendChild(tLbl);
+    } else if (activeGeoLine === 'IST') {
+      const mLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      mLine.setAttribute('x1', GEO_LINES.istX);
+      mLine.setAttribute('y1', GEO_LINES.istY1);
+      mLine.setAttribute('x2', GEO_LINES.istX);
+      mLine.setAttribute('y2', GEO_LINES.istY2);
+      mLine.setAttribute('stroke', '#38bdf8');
+      mLine.setAttribute('stroke-width', '1.6');
+      mLine.setAttribute('stroke-dasharray', '4,4');
+      svgEl.appendChild(mLine);
 
-    const mLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
-    mLine.setAttribute('x1', GEO_LINES.istX);
-    mLine.setAttribute('y1', GEO_LINES.istY1);
-    mLine.setAttribute('x2', GEO_LINES.istX);
-    mLine.setAttribute('y2', GEO_LINES.istY2);
-    mLine.setAttribute('stroke', '#38bdf8');
-    mLine.setAttribute('stroke-width', '1.25');
-    mLine.setAttribute('stroke-dasharray', '4,4');
-    mLine.setAttribute('opacity', '0.82');
-    svgEl.appendChild(mLine);
-
-    const mLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
-    mLbl.setAttribute('x', GEO_LINES.istX + 4);
-    mLbl.setAttribute('y', GEO_LINES.istY1 + 26);
-    mLbl.setAttribute('class', 'geo-line-label');
-    mLbl.setAttribute('font-size', activeZone === 'ALL' ? '7' : '6.2');
-    mLbl.setAttribute('fill', '#7dd3fc');
-    mLbl.textContent = UI_TEXT[lang].meridianLabel;
-    svgEl.appendChild(mLbl);
+      const mLbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      mLbl.setAttribute('x', GEO_LINES.istX + 5);
+      mLbl.setAttribute('y', GEO_LINES.istY1 + 26);
+      mLbl.setAttribute('class', 'geo-line-label');
+      mLbl.setAttribute('font-size', '7.5');
+      mLbl.setAttribute('fill', '#7dd3fc');
+      mLbl.textContent = UI_TEXT[lang].meridianLabel;
+      svgEl.appendChild(mLbl);
+    }
   }
 
-  // Labels Layer
-  const baseFont = activeZone === 'ALL' ? 7.0 : (activeZone === 'NORTHEAST' ? 6.2 : 9.0);
+  // Board Map Work Pins Layer
+  if (activeMode === 'MAPWORK') {
+    activePins.forEach(pin => {
+      const showPin = mapWorkSub === 'LEARN' || pin.done;
+      if (!showPin) return;
+      const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      g.style.cursor = 'pointer';
+
+      const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      c.setAttribute('cx', pin.x);
+      c.setAttribute('cy', pin.y);
+      c.setAttribute('r', selectedPinId === pin.id ? '6.2' : '4.8');
+      const col = pin.done ? '#22c55e' : (pin.cat === 'dam' ? '#38bdf8' : (pin.cat === 'port' ? '#f97316' : '#facc15'));
+      c.setAttribute('fill', col);
+      c.setAttribute('stroke', '#ffffff');
+      c.setAttribute('stroke-width', '1.4');
+      g.appendChild(c);
+
+      const lbl = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+      lbl.setAttribute('x', pin.x);
+      lbl.setAttribute('y', pin.y - 6.5);
+      lbl.setAttribute('class', 'state-label');
+      lbl.setAttribute('font-size', '5.8');
+      lbl.textContent = lang === 'hi' ? pin.hi : pin.en;
+      g.appendChild(lbl);
+
+      g.addEventListener('click', (ev) => {
+        ev.stopPropagation();
+        selectedPinId = pin.id;
+        playSound('pop');
+        renderMap();
+        renderBottomPanel();
+        speakText(`${pin.hi}। ${pin.infoHi}`, `${pin.en}. ${pin.infoEn}`, false);
+      });
+      svgEl.appendChild(g);
+    });
+    return;
+  }
+
+  // State & Capital Labels Layer
+  const baseFont = activeZone === 'ALL' ? 6.8 : (activeZone === 'NORTHEAST' ? 6.2 : 8.8);
   STATES_DATA.forEach(st => {
     const inZone = activeStates.find(a => a.id === st.id);
     if (!inZone) return;
+
     const showName =
-      activeMode === 'EXPLORE' ||
+      (activeMode === 'EXPLORE' && labelDisplayMode !== 2) ||
       (activeMode === 'PUZZLE' && (isPeekMode || inZone.placed)) ||
       (activeMode === 'QUIZ' && inZone.quizDone);
 
     if (!showName) return;
 
-    const isTiny = ['GA', 'SK', 'TR', 'NL', 'MN', 'MZ', 'ML', 'DL'].includes(st.id);
+    const isTiny = ['GA', 'SK', 'TR', 'NL', 'MN', 'MZ', 'ML', 'DL', 'CH', 'DN', 'LD', 'PY', 'AN'].includes(st.id);
     const fontSize = isTiny ? baseFont * 0.72 : baseFont;
+    const yPos = st.isPin ? st.cy - 7 : st.cy;
 
     const text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
     text.setAttribute('x', st.cx);
-    text.setAttribute('y', st.id === 'DL' ? st.cy - 7 : st.cy);
+    text.setAttribute('y', yPos);
     text.setAttribute('class', 'state-label');
     text.setAttribute('font-size', fontSize);
     text.textContent = lang === 'hi' ? st.hi : st.en;
     svgEl.appendChild(text);
 
-    if ((activeMode === 'PUZZLE' && inZone.capDone) || (activeMode === 'QUIZ' && inZone.quizDone)) {
+    const showCap =
+      (activeMode === 'EXPLORE' && labelDisplayMode === 0) ||
+      (activeMode === 'PUZZLE' && inZone.capDone) ||
+      (activeMode === 'QUIZ' && inZone.quizDone);
+
+    if (showCap) {
       const cap = document.createElementNS('http://www.w3.org/2000/svg', 'text');
       cap.setAttribute('x', st.cx);
-      cap.setAttribute('y', (st.id === 'DL' ? st.cy - 7 : st.cy) + (isTiny ? 5.5 : 8.5));
+      cap.setAttribute('y', yPos + (isTiny ? 5.2 : 8.2));
       cap.setAttribute('class', 'cap-label');
-      cap.setAttribute('font-size', isTiny ? 5.0 : 6.6);
+      cap.setAttribute('font-size', isTiny ? 4.8 : 6.4);
       cap.textContent = '★ ' + (lang === 'hi' ? st.capHi : st.capEn);
       svgEl.appendChild(cap);
     }
@@ -2587,11 +3439,58 @@ function renderMap() {
 }
 
 function handleMapStateTap(clickedState, ev) {
+  if (mapPanState && mapPanState.moved) return;
   initAudio();
 
-  // 1. EXPLORE ATLAS MODE
+  // 1. MAPWORK TEST MODE
+  if (activeMode === 'MAPWORK') {
+    if (mapWorkSub !== 'TEST') return;
+    const targetPin = activePins[mwTestIdx];
+    if (!targetPin) return;
+
+    const svgPt = svgEl.createSVGPoint();
+    svgPt.x = ev.clientX;
+    svgPt.y = ev.clientY;
+    const t = svgPt.matrixTransform(svgEl.getScreenCTM().inverse());
+    const dist = Math.hypot(t.x - targetPin.x, t.y - targetPin.y);
+
+    sessionAttempts++;
+    if (clickedState.id === targetPin.st || dist < 24) {
+      sessionCorrect++;
+      targetPin.done = true;
+      selectedPinId = targetPin.id;
+      hintStateId = null;
+      playSound('right');
+      recordStreakHit();
+      addStars(10);
+      const mapRect = confCanvas.getBoundingClientRect();
+      burstConfetti(ev.clientX - mapRect.left, ev.clientY - mapRect.top, 34);
+      speakText(`शाबाश! बिल्कुल सही — ${targetPin.hi}!`, `Correct! ${targetPin.en}!`);
+      if (zoomLevel > 1.2) resetZoom();
+      mwTestIdx++;
+      updateProgressUI();
+      renderMap();
+      if (mwTestIdx >= activePins.length) {
+        setTimeout(() => showZoneReportCard(), 750);
+      } else {
+        setTimeout(() => {
+          renderBottomPanel();
+          updateMapWorkBanner();
+        }, 650);
+      }
+    } else {
+      resetStreak();
+      playSound('wrong');
+      speakText(`नहीं, वह ${clickedState.hi} है! दोबारा कोशिश करें।`, `No, that is ${clickedState.en}! Try again.`);
+    }
+    return;
+  }
+
+  // 2. EXPLORE ATLAS MODE
   if (activeMode === 'EXPLORE') {
     selectedExploreId = clickedState.id;
+    activeGeoLine = 'NONE';
+    updateAllUIText();
     playSound('pop');
     renderMap();
     renderBottomPanel();
@@ -2602,7 +3501,7 @@ function handleMapStateTap(clickedState, ev) {
     return;
   }
 
-  // 2. PUZZLE MODE: TAP-TO-PLACE
+  // 3. PUZZLE MODE: TAP-TO-PLACE
   if (activeMode === 'PUZZLE') {
     if (isPeekMode || document.getElementById('capitalModal').classList.contains('open')) return;
     if (!selectedPieceId) {
@@ -2626,7 +3525,7 @@ function handleMapStateTap(clickedState, ev) {
     return;
   }
 
-  // 3. REVERSE BOARD QUIZ MODE
+  // 4. REVERSE BOARD QUIZ MODE
   if (activeMode === 'QUIZ') {
     const q = quizQueue[quizIdx];
     if (!q) return;
@@ -2637,13 +3536,15 @@ function handleMapStateTap(clickedState, ev) {
       hintStateId = null;
       quizMissesCurrent = 0;
       playSound('right');
+      recordStreakHit();
       if (navigator.vibrate) navigator.vibrate(40);
       addStars(10);
       const mapRect = confCanvas.getBoundingClientRect();
       burstConfetti(ev.clientX - mapRect.left, ev.clientY - mapRect.top, 36);
       speakText(`शाबाश! बिल्कुल सही — ${q.st.hi} (${q.st.capHi})!`, `Correct! ${q.st.en} (${q.st.capEn})!`);
+      if (zoomLevel > 1.2) resetZoom();
       quizIdx++;
-      updateProgressPill();
+      updateProgressUI();
       renderMap();
       if (quizIdx >= quizQueue.length) {
         setTimeout(() => showZoneReportCard(), 800);
@@ -2654,14 +3555,16 @@ function handleMapStateTap(clickedState, ev) {
         }, 650);
       }
     } else {
+      resetStreak();
       quizMissesCurrent++;
       playSound('wrong');
       if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
       if (quizMissesCurrent >= 2) {
         hintStateId = q.st.id;
         hintedStateNames.add(lang === 'hi' ? q.st.hi : q.st.en);
+        focusOnCoords(q.st.cx, q.st.cy, 2.3);
         renderMap();
-        speakText('यह सही नहीं है — हिंट के लिए चमकती सीमा देखें!', 'Not quite — check the glowing border hint!');
+        speakText('यह सही नहीं है — हिंट के लिए ज़ूम की गई चमकती सीमा देखें!', 'Not quite — check the zoomed glowing hint!');
       } else {
         speakText(`नहीं, वह ${clickedState.hi} है! दोबारा कोशिश करें।`, `No, that is ${clickedState.en}! Try again.`);
       }
@@ -2669,7 +3572,7 @@ function handleMapStateTap(clickedState, ev) {
   }
 }
 
-/* ================= 9. REVERSE BOARD QUIZ GENERATOR ================= */
+/* ================= 10. REVERSE BOARD QUIZ GENERATOR ================= */
 function buildReverseQuizQueue(list) {
   const shuffled = [...list].sort(() => Math.random() - 0.5);
   quizQueue = shuffled.map((st, idx) => {
@@ -2678,14 +3581,12 @@ function buildReverseQuizQueue(list) {
     if (useFact) {
       return {
         st: stObj,
-        type: 'fact',
         hi: `📌 पहचानें व नक्शे पर टैप करें: "${st.factHi}"`,
         en: `📌 Identify & tap on map: "${st.factEn}"`
       };
     }
     return {
       st: stObj,
-      type: 'capital',
       hi: `🏛️ उस राज्य / UT पर टैप करें जिसकी राजधानी "${st.capHi}" है।`,
       en: `🏛️ Tap the State / UT whose capital is "${st.capEn}".`
     };
@@ -2700,12 +3601,80 @@ function updateQuizBanner() {
   setBanner(lang === 'hi' ? q.hi : q.en);
 }
 
-/* ================= 10. BOTTOM PANEL RENDERER (TRAY / FACT / QUIZ) ================= */
+/* ================= 11. BOTTOM PANEL RENDERER (TRAY + FILTER/SORT / FACT / QUIZ) ================= */
 function renderBottomPanel() {
   bottomEl.innerHTML = '';
 
-  // EXPLORE MODE: Board Fact Card
+  // MAPWORK MODE
+  if (activeMode === 'MAPWORK') {
+    if (mapWorkSub === 'LEARN') {
+      const pin = activePins.find(p => p.id === selectedPinId) || activePins[0];
+      if (!pin) return;
+      const stMeta = STATE_META[pin.st];
+      bottomEl.innerHTML = `
+        <div class="fact-card-strip">
+          <div class="fact-main">
+            <div class="fact-title-row">
+              <span class="fact-state-name">📍 ${lang === 'hi' ? pin.hi : pin.en}</span>
+              <span class="fact-cap-pill">🗺️ ${lang === 'hi' ? stMeta.hi : stMeta.en}</span>
+            </div>
+            <div class="fact-body">${lang === 'hi' ? pin.infoHi : pin.infoEn}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="speakSelectedPin()">${UI_TEXT[lang].listenFact}</button>
+        </div>
+      `;
+    } else {
+      const pin = activePins[mwTestIdx];
+      if (!pin) {
+        bottomEl.innerHTML = `<div class="peek-msg">${UI_TEXT[lang].zoneDoneTray(studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion'))}</div>`;
+        return;
+      }
+      bottomEl.innerHTML = `
+        <div class="quiz-strip">
+          <div class="quiz-q-col">
+            <div class="quiz-meta">📍 ${lang === 'hi' ? `मैप पॉइंटिंग ${mwTestIdx + 1} / ${activePins.length}` : `Map Pointing ${mwTestIdx + 1} / ${activePins.length}`}</div>
+            <div class="quiz-prompt">${lang === 'hi' ? `नक्शे पर "${pin.hi}" का सही स्थान टैप करें` : `Tap the location of "${pin.en}" on the map`}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="speakSelectedPin()">🔊</button>
+        </div>
+      `;
+    }
+    return;
+  }
+
+  // EXPLORE MODE
   if (activeMode === 'EXPLORE') {
+    if (activeGeoLine === 'TROPIC') {
+      const names = TROPIC_STATES.map(id => lang === 'hi' ? STATE_META[id].hi : STATE_META[id].en).join(' → ');
+      bottomEl.innerHTML = `
+        <div class="fact-card-strip">
+          <div class="fact-main">
+            <div class="fact-title-row">
+              <span class="fact-state-name">🧭 ${UI_TEXT[lang].tropicLabel} — 8 राज्य (पश्चिम से पूर्व)</span>
+            </div>
+            <div class="fact-body">${names}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="toggleLineMode('TROPIC')">✕</button>
+        </div>
+      `;
+      return;
+    }
+    if (activeGeoLine === 'IST') {
+      const names = IST_STATES.map(id => lang === 'hi' ? STATE_META[id].hi : STATE_META[id].en).join(' → ');
+      bottomEl.innerHTML = `
+        <div class="fact-card-strip">
+          <div class="fact-main">
+            <div class="fact-title-row">
+              <span class="fact-state-name">🧭 ${UI_TEXT[lang].meridianLabel} — 5 राज्य (उत्तर से दक्षिण)</span>
+            </div>
+            <div class="fact-body">${names}</div>
+          </div>
+          <button class="fact-speak-btn" onclick="toggleLineMode('IST')">✕</button>
+        </div>
+      `;
+      return;
+    }
+
     const st = activeStates.find(s => s.id === selectedExploreId) || activeStates[0];
     if (!st) return;
     bottomEl.innerHTML = `
@@ -2723,7 +3692,7 @@ function renderBottomPanel() {
     return;
   }
 
-  // REVERSE QUIZ MODE: Question HUD
+  // REVERSE QUIZ MODE
   if (activeMode === 'QUIZ') {
     const q = quizQueue[quizIdx];
     if (!q) {
@@ -2736,15 +3705,13 @@ function renderBottomPanel() {
           <div class="quiz-meta">🏆 ${lang === 'hi' ? `प्रश्न ${quizIdx + 1} / ${quizQueue.length}` : `Question ${quizIdx + 1} / ${quizQueue.length}`} • ${UI_TEXT[lang].quizTapHint}</div>
           <div class="quiz-prompt">${lang === 'hi' ? q.hi : q.en}</div>
         </div>
-        <div class="quiz-actions">
-          <button class="fact-speak-btn" onclick="speakCurrentQuiz()">🔊</button>
-        </div>
+        <button class="fact-speak-btn" onclick="speakCurrentQuiz()">🔊</button>
       </div>
     `;
     return;
   }
 
-  // PUZZLE MODE: Peek Countdown or Draggable + Tappable Tray
+  // PUZZLE MODE
   if (isPeekMode) {
     bottomEl.innerHTML = `
       <div class="peek-msg">
@@ -2755,18 +3722,57 @@ function renderBottomPanel() {
     return;
   }
 
-  const remaining = activeStates.filter(s => !s.placed);
-  if (remaining.length === 0) {
+  const remainingAll = activeStates.filter(s => !s.placed);
+  if (remainingAll.length === 0) {
     bottomEl.innerHTML = `
       <div class="peek-msg">
         <div>${UI_TEXT[lang].zoneDoneTray(studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion'))}</div>
-        <button class="skip-peek-btn" style="background:#2563eb;padding:5px 14px;" onclick="showZoneReportCard()">📊 ${lang === 'hi' ? 'रिपोर्ट कार्ड देखें' : 'View Report Card'}</button>
+        <button class="skip-peek-btn" style="background:#2563eb;padding:5px 14px;" onclick="showZoneReportCard()">📊 ${lang === 'hi' ? 'सर्टिफिकेट व रिपोर्ट देखें' : 'View Report Card'}</button>
       </div>
     `;
     return;
   }
 
-  remaining.forEach(st => {
+  // Quick Search & Alphabetical Sort Control Box when > 6 pieces remain
+  if (remainingAll.length > 6) {
+    const ctrlBox = document.createElement('div');
+    ctrlBox.className = 'tray-filter-box';
+
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'tray-search-input';
+    inp.placeholder = lang === 'hi' ? '🔍 खोजें...' : '🔍 Search...';
+    inp.value = traySearchQuery;
+    inp.oninput = (e) => {
+      traySearchQuery = e.target.value;
+      renderBottomPanel();
+    };
+
+    const sortBtn = document.createElement('button');
+    sortBtn.className = 'tray-sort-btn';
+    sortBtn.textContent = traySortAlpha
+      ? (lang === 'hi' ? '✓ अ–ज्ञ क्रम' : '✓ A–Z On')
+      : (lang === 'hi' ? '⇅ अ–ज्ञ क्रम' : '⇅ A–Z Sort');
+    sortBtn.onclick = () => {
+      traySortAlpha = !traySortAlpha;
+      renderBottomPanel();
+    };
+
+    ctrlBox.appendChild(inp);
+    ctrlBox.appendChild(sortBtn);
+    bottomEl.appendChild(ctrlBox);
+  }
+
+  let displayList = [...remainingAll];
+  if (traySearchQuery.trim()) {
+    const q = traySearchQuery.trim().toLowerCase();
+    displayList = displayList.filter(s => s.hi.toLowerCase().includes(q) || s.en.toLowerCase().includes(q));
+  }
+  if (traySortAlpha) {
+    displayList.sort((a, b) => (lang === 'hi' ? a.hi.localeCompare(b.hi, 'hi') : a.en.localeCompare(b.en)));
+  }
+
+  displayList.forEach(st => {
     const card = document.createElement('div');
     card.className = 'tray-card' + (selectedPieceId === st.id ? ' selected-piece' : '');
 
@@ -2790,7 +3796,6 @@ function renderBottomPanel() {
     card.appendChild(miniSvg);
     card.appendChild(lbl);
 
-    // Desktop mouse: click selects for tap-to-place OR drag lifts piece
     card.addEventListener('mousedown', (e) => {
       if (isPeekMode || document.getElementById('capitalModal').classList.contains('open')) return;
       e.preventDefault();
@@ -2798,7 +3803,6 @@ function renderBottomPanel() {
       pendingTouch = { st, startX: e.clientX, startY: e.clientY, isTouch: false, startedDrag: false };
     });
 
-    // Android/iOS touch: ALLOW native horizontal tray scrolling! Lift upward to drag, tap to select!
     card.addEventListener('touchstart', (e) => {
       if (isPeekMode || document.getElementById('capitalModal').classList.contains('open')) return;
       initAudio();
@@ -2817,6 +3821,15 @@ function speakSelectedFact() {
   speakText(`${st.hi}, राजधानी ${st.capHi}। ${st.factHi}`, `${st.en}, Capital ${st.capEn}. ${st.factEn}`, false);
 }
 
+function speakSelectedPin() {
+  const pin = activeMode === 'MAPWORK' && mapWorkSub === 'TEST'
+    ? activePins[mwTestIdx]
+    : (activePins.find(p => p.id === selectedPinId) || activePins[0]);
+  if (!pin) return;
+  initAudio();
+  speakText(`${pin.hi}। ${pin.infoHi}`, `${pin.en}. ${pin.infoEn}`, false);
+}
+
 function speakCurrentQuiz() {
   const q = quizQueue[quizIdx];
   if (!q) return;
@@ -2824,7 +3837,30 @@ function speakCurrentQuiz() {
   speakText(q.hi.replace(/[📌🏛️]/g, ''), q.en.replace(/[📌🏛️]/g, ''), false);
 }
 
-/* ================= 11. SMART DRAG + ANDROID SCROLL-SAFE ENGINE ================= */
+/* ================= 12. MAP PAN + PINCH-ZOOM + DRAG PIECE ENGINE ================= */
+mapContainerEl.addEventListener('mousedown', (e) => {
+  if (e.target.closest('.zoom-controls')) return;
+  mapPanState = { startX: e.clientX, startY: e.clientY, origDx: panOffset.dx, origDy: panOffset.dy, moved: false };
+  mapContainerEl.classList.add('panning');
+});
+
+mapContainerEl.addEventListener('touchstart', (e) => {
+  if (e.target.closest('.zoom-controls')) return;
+  if (e.touches.length === 2) {
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    pinchState = { startDist: d, startZoom: zoomLevel };
+    mapPanState = null;
+  } else if (e.touches.length === 1 && !draggingState) {
+    mapPanState = {
+      startX: e.touches[0].clientX,
+      startY: e.touches[0].clientY,
+      origDx: panOffset.dx,
+      origDy: panOffset.dy,
+      moved: false
+    };
+  }
+}, { passive: true });
+
 function setupGhost(st, clientX, clientY) {
   ghostEl.innerHTML = '';
   const bb = st.mainBbox || st.bbox;
@@ -2863,21 +3899,49 @@ function moveGhost(clientX, clientY) {
 
 function onPointerMove(e) {
   const isT = e.type === 'touchmove';
+
+  // 2-Finger Pinch Zoom
+  if (isT && e.touches.length === 2 && pinchState) {
+    if (e.cancelable) e.preventDefault();
+    const d = Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+    const ratio = d / Math.max(10, pinchState.startDist);
+    zoomLevel = Math.max(1.0, Math.min(4.0, +(pinchState.startZoom * ratio).toFixed(2)));
+    applyCameraViewBox();
+    return;
+  }
+
   const pt = isT ? e.touches[0] : e;
 
+  // Dragging a state piece
   if (draggingState) {
     if (e.cancelable) e.preventDefault();
     moveGhost(pt.clientX, pt.clientY);
     return;
   }
 
+  // Panning the map when zoomed in
+  if (mapPanState && zoomLevel > 1.02) {
+    const dxPx = pt.clientX - mapPanState.startX;
+    const dyPx = pt.clientY - mapPanState.startY;
+    if (Math.hypot(dxPx, dyPx) > 7) {
+      mapPanState.moved = true;
+      if (e.cancelable) e.preventDefault();
+      const ctm = svgEl.getScreenCTM();
+      const scale = ctm ? ctm.a : 1;
+      panOffset.dx = mapPanState.origDx - dxPx / scale;
+      panOffset.dy = mapPanState.origDy - dyPx / scale;
+      applyCameraViewBox();
+    }
+    return;
+  }
+
+  // Pending tray card interaction
   if (!pendingTouch || pendingTouch.scrolling) return;
   const dx = pt.clientX - pendingTouch.startX;
   const dy = pt.clientY - pendingTouch.startY;
   const dist = Math.hypot(dx, dy);
   if (dist < 10) return;
 
-  // On touch: horizontal movement scrolls the tray smoothly; upward movement drags the piece!
   if (isT && Math.abs(dx) > Math.abs(dy) * 1.15) {
     pendingTouch.scrolling = true;
     return;
@@ -2887,7 +3951,6 @@ function onPointerMove(e) {
     return;
   }
 
-  // Activate Drag
   if (e.cancelable) e.preventDefault();
   draggingState = pendingTouch.st;
   selectedPieceId = draggingState.id;
@@ -2902,16 +3965,25 @@ function onPointerMove(e) {
 
 function onPointerEnd(e) {
   const isT = e.type === 'touchend' || e.type === 'touchcancel';
+  mapContainerEl.classList.remove('panning');
+  pinchState = null;
 
-  // Clean up stuck ghost on touchcancel
   if (e.type === 'touchcancel') {
     ghostEl.style.display = 'none';
     draggingState = null;
     pendingTouch = null;
+    mapPanState = null;
     return;
   }
 
-  // Tap on a tray card (no drag, no scroll) -> Select for Tap-to-Place!
+  // Reset mapPanState slightly after click event finishes
+  if (mapPanState) {
+    const wasMoved = mapPanState.moved;
+    setTimeout(() => { mapPanState = null; }, 30);
+    if (wasMoved && !draggingState) return;
+  }
+
+  // Tap on tray card -> Select for Tap-to-Place
   if (!draggingState && pendingTouch) {
     if (!pendingTouch.scrolling && !pendingTouch.startedDrag) {
       const st = pendingTouch.st;
@@ -2939,7 +4011,6 @@ function onPointerEnd(e) {
   draggingState = null;
   pendingTouch = null;
 
-  // Ignore drop if user dropped back inside bottom tray
   const trayRect = bottomEl.getBoundingClientRect();
   if (dropY >= trayRect.top) {
     selectedPieceId = st.id;
@@ -2957,11 +4028,10 @@ function onPointerEnd(e) {
   const bbCx = bb.x + bb.w / 2;
   const bbCy = bb.y + bb.h / 2;
   const dist = Math.min(Math.hypot(t.x - st.cx, t.y - st.cy), Math.hypot(t.x - bbCx, t.y - bbCy));
-  const padSnap = activeZone === 'ALL' ? 18 : 16;
+  const padSnap = (activeZone === 'ALL' ? 18 : 16) / Math.sqrt(zoomLevel);
   const insideBox = (t.x >= bb.x - padSnap && t.x <= bb.x + bb.w + padSnap && t.y >= bb.y - padSnap && t.y <= bb.y + bb.h + padSnap);
-  const snapLimit = activeZone === 'ALL' ? 34 : 28;
+  const snapLimit = (activeZone === 'ALL' ? 34 : 28) / Math.sqrt(zoomLevel);
 
-  // Direct hit check against the exact GeoJSON SVG polygon under the drop point
   let directPolygonHit = false;
   if (document.elementsFromPoint) {
     const hits = document.elementsFromPoint(dropX, dropY);
@@ -2983,11 +4053,14 @@ function completePuzzlePlacement(st, cx, cy) {
   selectedPieceId = null;
   if (hintStateId === st.id) hintStateId = null;
   playSound('right');
+  recordStreakHit();
   if (navigator.vibrate) navigator.vibrate(45);
   addStars(5);
   burstConfetti(cx, cy, 36);
 
-  updateProgressPill();
+  if (zoomLevel > 1.2) resetZoom();
+
+  updateProgressUI();
   renderMap();
   renderBottomPanel();
 
@@ -3003,6 +4076,7 @@ function completePuzzlePlacement(st, cx, cy) {
 }
 
 function handlePuzzleMiss(st) {
+  resetStreak();
   playSound('wrong');
   if (navigator.vibrate) navigator.vibrate([35, 25, 35]);
   missCountByState[st.id] = (missCountByState[st.id] || 0) + 1;
@@ -3010,9 +4084,10 @@ function handlePuzzleMiss(st) {
     hintStateId = st.id;
     selectedPieceId = st.id;
     hintedStateNames.add(lang === 'hi' ? st.hi : st.en);
+    focusOnCoords(st.cx, st.cy, 2.3);
     renderMap();
     renderBottomPanel();
-    speakText(`कोई बात नहीं! चमकती सीमा पर "${st.hi}" रखें!`, `No worries! Place ${st.en} on the glowing border!`);
+    speakText(`कोई बात नहीं! ज़ूम की गई चमकती सीमा पर "${st.hi}" रखें!`, `No worries! Place ${st.en} on the zoomed glowing border!`);
   } else {
     speakText(`अरे! यह ${st.hi} की सही जगह नहीं है, फिर से कोशिश करें!`, `Oops! Try placing ${st.en} again!`);
   }
@@ -3031,7 +4106,7 @@ window.addEventListener('touchmove', onPointerMove, { passive: false });
 window.addEventListener('touchend', onPointerEnd);
 window.addEventListener('touchcancel', onPointerEnd);
 
-/* ================= 12. CAPITAL QUIZ MODAL (WRONG OPTIONS DISABLED) ================= */
+/* ================= 13. CAPITAL QUIZ MODAL ================= */
 function showCapitalQuiz(st) {
   const modal = document.getElementById('capitalModal');
   const stName = lang === 'hi' ? st.hi : st.en;
@@ -3079,24 +4154,27 @@ function showCapitalQuiz(st) {
   modal.classList.add('open');
 }
 
-/* ================= 13. ZONE REPORT CARD & BRANDED WHATSAPP SHARE ================= */
+/* ================= 14. CERTIFICATE-STYLE ZONE REPORT CARD ================= */
 function showZoneReportCard() {
-  if (!completedZones.includes(activeZone)) {
+  if (activeMode !== 'MAPWORK' && !completedZones.includes(activeZone)) {
     completedZones.push(activeZone);
     safeSet(KEY_ZONES, JSON.stringify(completedZones));
     updateAllUIText();
   }
 
-  const totalCount = activeStates.length;
+  const totalCount = activeMode === 'MAPWORK' ? activePins.length : activeStates.length;
   const acc = sessionAttempts > 0 ? Math.min(100, Math.round((sessionCorrect / sessionAttempts) * 100)) : 100;
-  const zName = UI_TEXT[lang].zoneNamesFull[activeZone];
+  const zName = activeMode === 'MAPWORK'
+    ? (lang === 'hi' ? 'बोर्ड मैप वर्क (बाँध, बंदरगाह व चोटियाँ)' : 'Board Map Work (Dams, Ports & Peaks)')
+    : UI_TEXT[lang].zoneNamesFull[activeZone];
   const nm = studentName || (lang === 'hi' ? 'चैंपियन' : 'Champion');
 
   document.getElementById('repTitle').textContent = UI_TEXT[lang].repTitle;
   document.getElementById('repSub').textContent = lang === 'hi'
-    ? `शाबाश ${nm}! आपने "${zName}" पूरा कर लिया।`
-    : `Well done ${nm}! You completed "${zName}".`;
+    ? `यह प्रमाणित किया जाता है कि "${nm}" ने "${zName}" सफलतापूर्वक पूरा किया।`
+    : `This certifies that "${nm}" successfully completed "${zName}".`;
   document.getElementById('repAcc').textContent = `${acc}%`;
+  document.getElementById('repCombo').textContent = `${bestStreak}x`;
   document.getElementById('repStars').textContent = `+${sessionStars}`;
   document.getElementById('repTotal').textContent = `${totalCount}/${totalCount}`;
 
@@ -3105,13 +4183,13 @@ function showZoneReportCard() {
     const arr = Array.from(hintedStateNames).join(', ');
     hintBox.style.display = 'block';
     hintBox.innerHTML = lang === 'hi'
-      ? `💡 <strong>रिवीजन के लिए राज्य (जिनमें हिंट लिया):</strong> ${arr}`
-      : `💡 <strong>States to revise (hint used):</strong> ${arr}`;
+      ? `💡 <strong>रिवीजन के लिए बिंदु (जिनमें हिंट लिया):</strong> ${arr}`
+      : `💡 <strong>Items to revise (hint used):</strong> ${arr}`;
   } else {
     hintBox.style.display = 'none';
   }
 
-  const shareMsg = `🗺️ *GYANU AI by Rishi Sir* — भारत मानचित्र लैब (कक्षा 9–10)\n\n🏆 विद्यार्थी: *${nm}*\n📍 ज़ोन: *${zName}*\n🎯 सटीकता: *${acc}%* | ⭐ कुल स्टार्स: *${totalStars}*\n\nआप भी भारत का नक्शा व राजधानियाँ सीखें:\nhttps://indiamapbyrishisir.vercel.app`;
+  const shareMsg = `🗺️ *GYANU AI by Rishi Sir* — भारत मानचित्र लैब (कक्षा 9–10)\n\n🏆 विद्यार्थी: *${nm}*\n📍 मॉड्यूल: *${zName}*\n🎯 सटीकता: *${acc}%* | 🔥 बेस्ट कॉम्बो: *${bestStreak}x* | ⭐ कुल स्टार्स: *${totalStars}*\n\nआप भी भारत का नक्शा, 28 राज्य, 8 UT व बोर्ड मैप वर्क सीखें:\nhttps://indiamapbyrishisir.vercel.app`;
   document.getElementById('repShareLink').href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
   document.getElementById('reportModal').classList.add('open');
@@ -3125,17 +4203,22 @@ function closeReportModal() {
 
 function replayCurrentZone() {
   closeReportModal();
-  loadZone(activeZone);
+  if (activeMode === 'MAPWORK') loadMapWork();
+  else loadZone(activeZone);
 }
 
 function goNextZone() {
   closeReportModal();
+  if (activeMode === 'MAPWORK') {
+    setMode('EXPLORE');
+    return;
+  }
   const idx = ZONE_ORDER.indexOf(activeZone);
   const next = ZONE_ORDER[(idx + 1) % ZONE_ORDER.length];
   loadZone(next);
 }
 
-/* ================= 14. MODALS: START, NAME & SECTION INTRO ================= */
+/* ================= 15. MODALS: START, NAME & INTRO AUDIO ================= */
 function startGame() {
   initAudio();
   const val = (document.getElementById('studentNameInput').value || '').trim();
@@ -3211,7 +4294,7 @@ document.addEventListener('keydown', e => {
   }
 });
 
-/* ================= 15. INITIALIZE ================= */
+/* ================= 16. INITIALIZE ================= */
 document.getElementById('startBtn').addEventListener('click', startGame);
 document.getElementById('studentNameInput').value = studentName;
 document.getElementById('starCounter').textContent = `⭐ ${totalStars}`;
